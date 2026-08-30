@@ -1,0 +1,80 @@
+<div class="users-page fade-in">
+  
+  <div class="table-actions-row sb-card flex-between">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search by user name or email..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+  </div>
+
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredUsers.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>User Name</th>
+            <th>Email Address</th>
+            <th>Mobile Number</th>
+            <th>Role</th>
+            <th>Account Status</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td class="bold-text">
+              <div class="user-brand">
+                <div class="avatar-sm">{{ user.name[0] }}</div>
+                <span>{{ user.name }}</span>
+              </div>
+            </td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.mobile }}</td>
+            <td><code>{{ user.role }}</code></td>
+            <td>
+              <span class="sb-badge" [ngClass]="user.status === 'ACTIVE' ? 'badge-success' : 'badge-danger'">
+                {{ user.status }}
+              </span>
+            </td>
+            <td class="text-right">
+              <div class="actions-group">
+                <button 
+                  class="sb-btn btn-danger btn-sm" 
+                  *ngIf="user.status === 'ACTIVE'"
+                  (click)="blockUser(user)"
+                >
+                  Block User
+                </button>
+                <button 
+                  class="sb-btn btn-primary btn-sm" 
+                  *ngIf="user.status === 'BLOCKED'"
+                  (click)="unblockUser(user)"
+                >
+                  Unblock User
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="people"
+        title="No user records found"
+        message="System user details will populate here once clients register profiles."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading client registry accounts..."></app-loading-spinner>
+  </div>
+
+</div>

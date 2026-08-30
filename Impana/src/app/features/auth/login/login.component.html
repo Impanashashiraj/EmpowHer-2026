@@ -1,0 +1,119 @@
+<div class="login-wrapper fade-in">
+  <!-- Left Column: Branding -->
+  <div class="brand-column">
+    <div class="brand-overlay"></div>
+    <div class="brand-content">
+      <div class="logo">
+        <span class="material-icons logo-icon">flight_takeoff</span>
+        <span class="logo-text">SkyBook</span>
+      </div>
+      <div class="hero-text">
+        <h1>Your journey starts here.</h1>
+        <p>Book premium domestic and international flights. Experience seamless booking, instant ticket downloads, and flexible refund schemes.</p>
+      </div>
+      <div class="hero-features">
+        <div class="feature-item">
+          <span class="material-icons">check_circle</span>
+          <span>12+ Flight Networks</span>
+        </div>
+        <div class="feature-item">
+          <span class="material-icons">check_circle</span>
+          <span>Instant Simulated Refund Initiations</span>
+        </div>
+        <div class="feature-item">
+          <span class="material-icons">check_circle</span>
+          <span>Personalized Boarding Pass Downloads</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Login Card -->
+  <div class="form-column">
+    <div class="login-card">
+      <div class="card-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your SkyBook flight schedules</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">email</span>
+            <input
+              id="email"
+              type="email"
+              class="sb-input"
+              [ngClass]="{ 'error': isFieldInvalid('email') }"
+              placeholder="Enter email e.g. impana@skybook.com"
+              formControlName="email"
+            />
+          </div>
+          <div *ngIf="isFieldInvalid('email')" class="error-message">
+            <span class="material-icons">error_outline</span>
+            <span>Please enter a valid email address</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">lock</span>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              class="sb-input"
+              [ngClass]="{ 'error': isFieldInvalid('password') }"
+              placeholder="Enter password (min 6 characters)"
+              formControlName="password"
+            />
+            <button
+              type="button"
+              class="visibility-toggle"
+              (click)="togglePasswordVisibility()"
+              aria-label="Toggle password visibility"
+            >
+              <span class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+            </button>
+          </div>
+          <div *ngIf="isFieldInvalid('password')" class="error-message">
+            <span class="material-icons">error_outline</span>
+            <span>Password must be at least 6 characters</span>
+          </div>
+        </div>
+
+        <!-- Forgot Password & Remember Me -->
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="forgot-link" (click)="onForgotPassword()">
+            Forgot Password?
+          </button>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="sb-btn btn-primary submit-btn"
+          [disabled]="isLoading"
+        >
+          <span *ngIf="!isLoading">Sign In</span>
+          <div *ngIf="isLoading" class="btn-loader"></div>
+        </button>
+
+        <!-- Signup Prompt (Mock) -->
+        <div class="signup-prompt">
+          Don't have an account? 
+          <button type="button" class="signup-link" (click)="onSignUpPrompt()">
+            Sign Up
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

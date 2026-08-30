@@ -1,0 +1,189 @@
+<div class="details-page fade-in" *ngIf="flight; else loadingState">
+  <!-- Breadcrumb / Back button -->
+  <div class="details-header">
+    <button class="back-btn" (click)="goBack()">
+      <span class="material-icons">arrow_back</span>
+      <span>Back to Results</span>
+    </button>
+    <h2>Review Flight Details</h2>
+  </div>
+
+  <!-- Main Columns Grid -->
+  <div class="details-grid">
+    
+    <!-- Left Panel: Detailed Flight Specifications -->
+    <div class="spec-panel">
+      
+      <!-- Segment Card -->
+      <div class="sb-card segment-card">
+        <div class="airline-meta">
+          <span class="material-icons airplane-icon">flight</span>
+          <div class="brand">
+            <span class="name">{{ flight.airline }}</span>
+            <span class="number">{{ flight.flightNumber }} &bull; {{ flight.aircraft || 'Airbus A320' }}</span>
+          </div>
+          <span class="date-tag">{{ getFormattedDate() }}</span>
+        </div>
+
+        <div class="segment-timeline">
+          <!-- Dep Point -->
+          <div class="timeline-point">
+            <div class="time-meta">
+              <span class="time">{{ flight.departure }}</span>
+              <span class="city">{{ flight.fromCity }} ({{ flight.from }})</span>
+            </div>
+            <div class="airport-name">{{ getAirportName(flight.from) }}</div>
+          </div>
+
+          <!-- Travel Duration Indicator (Vertical Line) -->
+          <div class="timeline-divider">
+            <div class="circle-dot"></div>
+            <div class="vertical-line">
+              <span class="duration-badge">
+                <span class="material-icons">schedule</span>
+                {{ flight.duration }}
+              </span>
+            </div>
+            <div class="circle-dot"></div>
+          </div>
+
+          <!-- Arr Point -->
+          <div class="timeline-point">
+            <div class="time-meta">
+              <span class="time">{{ flight.arrival }}</span>
+              <span class="city">{{ flight.toCity }} ({{ flight.to }})</span>
+            </div>
+            <div class="airport-name">{{ getAirportName(flight.to) }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specifications Tabs (Fare, Baggage, Rules, Amenities) -->
+      <div class="sb-card tabs-card">
+        <div class="tabs-nav">
+          <button 
+            class="tab-btn" 
+            [ngClass]="{ active: activeTab === 'baggage' }" 
+            (click)="activeTab = 'baggage'"
+          >
+            <span class="material-icons">work_outline</span>
+            <span>Baggage</span>
+          </button>
+          <button 
+            class="tab-btn" 
+            [ngClass]="{ active: activeTab === 'rules' }" 
+            (click)="activeTab = 'rules'"
+          >
+            <span class="material-icons">gavel</span>
+            <span>Rules & Policies</span>
+          </button>
+          <button 
+            class="tab-btn" 
+            [ngClass]="{ active: activeTab === 'amenities' }" 
+            (click)="activeTab = 'amenities'"
+          >
+            <span class="material-icons">stars</span>
+            <span>Amenities</span>
+          </button>
+        </div>
+
+        <div class="tabs-content">
+          <!-- Baggage -->
+          <div *ngIf="activeTab === 'baggage'" class="tab-panel fade-in">
+            <div class="baggage-grid">
+              <div class="baggage-item">
+                <span class="material-icons icon">backpack</span>
+                <div class="meta">
+                  <span class="title">Cabin Baggage</span>
+                  <span class="val">{{ flight.baggage?.cabin || '7 kg' }} (1 piece per passenger)</span>
+                </div>
+              </div>
+              <div class="baggage-item">
+                <span class="material-icons icon">luggage</span>
+                <div class="meta">
+                  <span class="title">Checked Baggage</span>
+                  <span class="val">{{ flight.baggage?.checkIn || '15 kg' }} (1 piece per passenger)</span>
+                </div>
+              </div>
+            </div>
+            <p class="baggage-notice">
+              * Excess baggage charges will apply if dimensions or weight exceed standard regulations.
+            </p>
+          </div>
+
+          <!-- Rules & Policies -->
+          <div *ngIf="activeTab === 'rules'" class="tab-panel fade-in">
+            <div class="policy-list">
+              <div class="policy-item">
+                <span class="title">Cancellation Policy</span>
+                <p class="desc">
+                  Cancellations allowed up to 4 hours before departure. A penalty fee of 20% applies. Refunds are credited instantly to source.
+                </p>
+              </div>
+              <div class="policy-item">
+                <span class="title">Rescheduling Fees</span>
+                <p class="desc">
+                  Date changes are permitted up to 24 hours prior for a flat fee of ₹2,500 plus any applicable fare differences.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amenities -->
+          <div *ngIf="activeTab === 'amenities'" class="tab-panel fade-in">
+            <div class="amenities-grid">
+              <div class="amenity-card" *ngFor="let amenity of flight.amenities || ['Pre-booked Meals', 'USB Charger']">
+                <span class="material-icons check">check_circle</span>
+                <span>{{ amenity }}</span>
+              </div>
+              <div class="amenity-card">
+                <span class="material-icons check">check_circle</span>
+                <span>Complimentary Water</span>
+              </div>
+              <div class="amenity-card">
+                <span class="material-icons check">check_circle</span>
+                <span>Reading Light</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Fare Summary & Sticky Checkout Box -->
+    <div class="summary-panel">
+      <div class="sb-card sticky-card">
+        <h3>Fare Summary</h3>
+        <div class="fare-breakdown">
+          <div class="break-row">
+            <span>Base Fare (1 Adult)</span>
+            <span>₹{{ fare.baseFare.toLocaleString('en-IN') }}</span>
+          </div>
+          <div class="break-row">
+            <span>Taxes & Fees</span>
+            <span>₹{{ fare.taxes.toLocaleString('en-IN') }}</span>
+          </div>
+          <div class="break-row">
+            <span>Convenience Fee</span>
+            <span>₹{{ fare.convenienceFee.toLocaleString('en-IN') }}</span>
+          </div>
+          <hr class="divider">
+          <div class="break-row total-row">
+            <span>Total Amount</span>
+            <span>₹{{ fare.total.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+
+        <button class="sb-btn btn-accent book-btn" (click)="proceedToBooking()">
+          <span>Book This Flight</span>
+          <span class="material-icons">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Outer Loading Template -->
+<ng-template #loadingState>
+  <app-loading-spinner type="details-skeleton"></app-loading-spinner>
+</ng-template>

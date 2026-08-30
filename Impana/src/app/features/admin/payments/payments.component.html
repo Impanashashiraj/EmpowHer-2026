@@ -1,0 +1,60 @@
+<div class="payments-page fade-in">
+  
+  <div class="table-actions-row sb-card flex-between">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search by Transaction ID or Booking ID..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+  </div>
+
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredTransactions.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Booking ID</th>
+            <th>Passenger Name</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let txn of filteredTransactions">
+            <td class="bold-text"><code>{{ txn.id }}</code></td>
+            <td><code>{{ txn.bookingId }}</code></td>
+            <td class="font-semibold">{{ txn.passengerName }}</td>
+            <td class="font-bold text-success">₹{{ txn.amount.toLocaleString('en-IN') }}</td>
+            <td>{{ txn.paymentMethod }}</td>
+            <td>{{ formatDate(txn.date) }}</td>
+            <td>
+              <span class="sb-badge" [ngClass]="getStatusClass(txn.status)">
+                {{ txn.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="account_balance_wallet"
+        title="No transactions logged"
+        message="Simulated transaction logs will populate here upon ticket purchases."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading transaction registries..."></app-loading-spinner>
+  </div>
+
+</div>

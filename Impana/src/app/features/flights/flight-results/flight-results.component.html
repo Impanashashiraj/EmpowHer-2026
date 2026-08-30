@@ -1,0 +1,179 @@
+<div class="results-page fade-in">
+  
+  <!-- Top Summary Header Bar -->
+  <div class="results-header sb-card">
+    <div class="header-meta">
+      <button class="back-search-btn" routerLink="/flights/search">
+        <span class="material-icons">arrow_back</span>
+      </button>
+      <div class="meta-text">
+        <h2>Flights from {{ fromCity }} to {{ toCity }}</h2>
+        <p>{{ dateText }} &bull; {{ cabinClass }} &bull; {{ passengersText }}</p>
+      </div>
+    </div>
+    <div class="results-count" *ngIf="!isLoading">
+      <span class="count-num">{{ filteredFlights.length }}</span>
+      <span class="count-label">flights found</span>
+    </div>
+  </div>
+
+  <!-- Main Columns Grid -->
+  <div class="results-grid">
+    
+    <!-- Mobile Filters Toggle Row -->
+    <div class="mobile-filter-bar">
+      <button class="sb-btn btn-secondary filter-toggle-btn" (click)="toggleMobileFilters()">
+        <span class="material-icons">filter_list</span>
+        <span>Filters & Sort</span>
+      </button>
+      <div class="sort-selector-mobile">
+        <select class="sb-input inline-select" (change)="onSortChange($event)" [value]="sortBy">
+          <option value="cheapest">Price: Low to High</option>
+          <option value="expensive">Price: High to Low</option>
+          <option value="duration">Duration</option>
+          <option value="departure">Departure Time</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Left Filters Sidebar (Responsive) -->
+    <aside class="filters-sidebar sb-card" [ngClass]="{ 'mobile-open': showMobileFilters }">
+      <div class="sidebar-header">
+        <h3>Filters</h3>
+        <button class="clear-all-btn" (click)="clearAllFilters()">Clear All</button>
+        <button class="close-filters-btn" (click)="showMobileFilters = false">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <!-- Sort segment (desktop-only inside sidebar) -->
+      <div class="filter-section desktop-sort">
+        <h4>Sort By</h4>
+        <div class="sort-options">
+          <select class="sb-input" (change)="onSortChange($event)" [value]="sortBy">
+            <option value="cheapest">Price: Low to High</option>
+            <option value="expensive">Price: High to Low</option>
+            <option value="duration">Duration</option>
+            <option value="departure">Departure Time</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stops Filter -->
+      <div class="filter-section">
+        <h4>Stops</h4>
+        <div class="checkbox-group">
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedStops.includes(0)" (change)="toggleStops(0)" />
+            <span>Non-stop</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedStops.includes(1)" (change)="toggleStops(1)" />
+            <span>1 Stop</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedStops.includes(2)" (change)="toggleStops(2)" />
+            <span>2+ Stops</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Slider -->
+      <div class="filter-section">
+        <div class="section-label-row">
+          <h4>Max Budget</h4>
+          <span class="price-indicator">₹{{ maxPrice.toLocaleString('en-IN') }}</span>
+        </div>
+        <div class="slider-wrapper">
+          <input
+            type="range"
+            [min]="minAvailablePrice"
+            [max]="maxAvailablePrice"
+            [step]="200"
+            [(ngModel)]="maxPrice"
+            (input)="applyFilters()"
+            class="price-slider"
+          />
+          <div class="slider-ticks">
+            <span>₹{{ minAvailablePrice.toLocaleString('en-IN') }}</span>
+            <span>₹{{ maxAvailablePrice.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airlines Filter -->
+      <div class="filter-section">
+        <h4>Airlines</h4>
+        <div class="checkbox-group">
+          <label class="check-item" *ngFor="let airline of availableAirlines">
+            <input type="checkbox" [checked]="selectedAirlines.includes(airline)" (change)="toggleAirline(airline)" />
+            <span>{{ airline }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Timings Filter -->
+      <div class="filter-section">
+        <h4>Departure Time</h4>
+        <div class="checkbox-group">
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedTimings.includes('early_morning')" (change)="toggleTiming('early_morning')" />
+            <div class="timing-meta">
+              <span class="time-label">Early Morning</span>
+              <span class="time-range">12:00 AM — 06:00 AM</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedTimings.includes('morning')" (change)="toggleTiming('morning')" />
+            <div class="timing-meta">
+              <span class="time-label">Morning</span>
+              <span class="time-range">06:00 AM — 12:00 PM</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedTimings.includes('afternoon')" (change)="toggleTiming('afternoon')" />
+            <div class="timing-meta">
+              <span class="time-label">Afternoon</span>
+              <span class="time-range">12:00 PM — 06:00 PM</span>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" [checked]="selectedTimings.includes('evening_night')" (change)="toggleTiming('evening_night')" />
+            <div class="timing-meta">
+              <span class="time-label">Evening & Night</span>
+              <span class="time-range">06:00 PM — 12:00 AM</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Listings Column -->
+    <div class="listings-column">
+      <!-- Skeleton Loading Screen -->
+      @if (isLoading) {
+        <app-loading-spinner type="flight-card-skeleton"></app-loading-spinner>
+      } @else {
+        <!-- Matched Results List -->
+        <div class="cards-list" *ngIf="filteredFlights.length > 0; else emptyState">
+          <app-flight-card
+            *ngFor="let flight of filteredFlights; trackBy: trackByFlightId"
+            [flight]="flight"
+            (viewDetails)="onSelectFlight(flight)"
+          ></app-flight-card>
+        </div>
+        
+        <!-- Empty state when no match is found -->
+        <ng-template #emptyState>
+          <app-empty-state
+            icon="flight_takeoff"
+            title="No flights match your filters"
+            message="Try adjusting your budget slider, stops, departure timings or airlines to see available flights."
+            buttonText="Reset All Filters"
+            (action)="clearAllFilters()"
+          ></app-empty-state>
+        </ng-template>
+      }
+    </div>
+  </div>
+</div>

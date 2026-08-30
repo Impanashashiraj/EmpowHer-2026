@@ -1,0 +1,60 @@
+<div class="cancellations-page fade-in">
+  
+  <div class="table-actions-row sb-card flex-between">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search by Booking ID or passenger..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+  </div>
+
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredBookings.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Passenger Name</th>
+            <th>Flight Details</th>
+            <th>Reason for Cancellation</th>
+            <th>Date Cancelled</th>
+            <th>Penalty Fee (20%)</th>
+            <th>Estimated Refund</th>
+            <th>Refund Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredBookings">
+            <td class="bold-text"><code>{{ item.id }}</code></td>
+            <td class="font-semibold">{{ item.passenger.firstName }} {{ item.passenger.lastName }}</td>
+            <td><code>{{ item.flight.airline }} {{ item.flight.flightNumber }}</code></td>
+            <td class="reason-cell">"{{ item.cancellationReason || 'Change of travel plans' }}"</td>
+            <td>{{ formatDate(item.cancellationDate || item.bookingDate) }}</td>
+            <td class="font-semibold font-danger">₹{{ ((item.price || 0) * 0.2).toFixed(0) }}</td>
+            <td class="font-bold text-success">₹{{ (item.refundAmount || ((item.price || 0) * 0.8)).toFixed(0) }}</td>
+            <td>
+              <span class="sb-badge badge-success">REFUND_COMPLETED</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="cancel_presentation"
+        title="No cancellation records"
+        message="System cancellation registries are clear."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading cancellation registries..."></app-loading-spinner>
+  </div>
+
+</div>

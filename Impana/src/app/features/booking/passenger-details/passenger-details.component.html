@@ -1,0 +1,242 @@
+<div class="passenger-page fade-in" *ngIf="selectedFlight; else noFlightState">
+  <!-- Checkout Stepper Tracker -->
+  <div class="checkout-stepper">
+    <div class="step active">
+      <span class="num">1</span>
+      <span class="lbl">Passenger Details</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <span class="num">2</span>
+      <span class="lbl">Review Booking</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <span class="num">3</span>
+      <span class="lbl">Payment</span>
+    </div>
+  </div>
+
+  <!-- Main Columns Grid -->
+  <div class="passenger-grid">
+    <!-- Left Side: Form Details -->
+    <div class="form-column">
+      <!-- Prefill helper callout -->
+      <div class="sb-card prefill-callout" *ngIf="userProfile">
+        <div class="callout-icon">
+          <span class="material-icons">account_box</span>
+        </div>
+        <div class="callout-content">
+          <h4>Fast Booking</h4>
+          <p>Book under your profile details (<strong>{{ userProfile.name }}</strong>) to save time.</p>
+        </div>
+        <button class="sb-btn btn-secondary btn-sm" (click)="prefillFromProfile()">
+          Prefill Form
+        </button>
+      </div>
+
+      <!-- Form Details Card -->
+      <div class="sb-card passenger-card">
+        <h3>Primary Passenger Details</h3>
+        <p class="subtitle">Please enter name exactly as it appears on your passport or government ID.</p>
+        
+        <form [formGroup]="passengerForm" class="passenger-form">
+          <div class="grid-form-row col-3">
+            <!-- Title Selection -->
+            <div class="form-group">
+              <label for="title">Title *</label>
+              <select id="title" class="sb-input" formControlName="title">
+                <option value="Mr">Mr.</option>
+                <option value="Ms">Ms.</option>
+                <option value="Mrs">Mrs.</option>
+                <option value="Dr">Dr.</option>
+              </select>
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group flex-2">
+              <label for="firstName">First Name *</label>
+              <input
+                id="firstName"
+                type="text"
+                class="sb-input"
+                [ngClass]="{ 'error': isFieldInvalid('firstName') }"
+                placeholder="Enter first name"
+                formControlName="firstName"
+              />
+              <div *ngIf="isFieldInvalid('firstName')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>First name is required (letters only)</span>
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group flex-2">
+              <label for="lastName">Last Name *</label>
+              <input
+                id="lastName"
+                type="text"
+                class="sb-input"
+                [ngClass]="{ 'error': isFieldInvalid('lastName') }"
+                placeholder="Enter last name"
+                formControlName="lastName"
+              />
+              <div *ngIf="isFieldInvalid('lastName')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Last name is required (letters only)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-form-row col-2">
+            <!-- Date of Birth -->
+            <div class="form-group">
+              <label for="dob">Date of Birth *</label>
+              <input
+                id="dob"
+                type="date"
+                class="sb-input"
+                [ngClass]="{ 'error': isFieldInvalid('dateOfBirth') }"
+                formControlName="dateOfBirth"
+                [max]="maxDobDate"
+              />
+              <div *ngIf="isFieldInvalid('dateOfBirth')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Date of birth is required</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider">
+
+          <h3>Contact Details</h3>
+          <p class="subtitle">Your booking reference and flight reminders will be sent to these contacts.</p>
+
+          <div class="grid-form-row col-2">
+            <!-- Mobile Number -->
+            <div class="form-group">
+              <label for="mobile">Mobile Number *</label>
+              <div class="input-container">
+                <span class="material-icons input-icon">call</span>
+                <input
+                  id="mobile"
+                  type="tel"
+                  class="sb-input"
+                  [ngClass]="{ 'error': isFieldInvalid('mobileNumber') }"
+                  placeholder="10 digit number"
+                  formControlName="mobileNumber"
+                />
+              </div>
+              <div *ngIf="isFieldInvalid('mobileNumber')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Valid 10-digit number required</span>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <div class="input-container">
+                <span class="material-icons input-icon">mail</span>
+                <input
+                  id="email"
+                  type="email"
+                  class="sb-input"
+                  [ngClass]="{ 'error': isFieldInvalid('email') }"
+                  placeholder="e.g. name@domain.com"
+                  formControlName="email"
+                />
+              </div>
+              <div *ngIf="isFieldInvalid('email')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Valid email format required</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider">
+
+          <h3>Billing Address</h3>
+          <div class="form-group">
+            <label for="address">Address Details *</label>
+            <textarea
+              id="address"
+              rows="3"
+              class="sb-input textarea-input"
+              [ngClass]="{ 'error': isFieldInvalid('address') }"
+              placeholder="Enter full street, city, state and pincode"
+              formControlName="address"
+            ></textarea>
+            <div *ngIf="isFieldInvalid('address')" class="error-message">
+              <span class="material-icons">error_outline</span>
+              <span>Address details are required</span>
+            </div>
+          </div>
+
+          <!-- Form Buttons -->
+          <div class="form-actions">
+            <button type="button" class="sb-btn btn-secondary" (click)="saveAsDraft()">
+              <span class="material-icons">drafts</span>
+              <span>Save Draft</span>
+            </button>
+            <button type="button" class="sb-btn btn-primary" (click)="onContinue()">
+              <span>Continue</span>
+              <span class="material-icons">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Side: Flight Summary Card -->
+    <div class="summary-column">
+      <div class="sb-card flight-summary-card">
+        <h3>Flight Summary</h3>
+        <div class="summary-details">
+          <div class="route-header">
+            <span class="city">{{ selectedFlight.fromCity }}</span>
+            <span class="material-icons font-sm">arrow_forward</span>
+            <span class="city">{{ selectedFlight.toCity }}</span>
+          </div>
+          <div class="airline-text">
+            {{ selectedFlight.airline }} &bull; {{ selectedFlight.flightNumber }}
+          </div>
+          <hr class="divider">
+          <div class="time-meta-row">
+            <div class="time-box">
+              <span class="lbl">DEP</span>
+              <span class="val">{{ selectedFlight.departure }}</span>
+            </div>
+            <div class="duration-box">
+              <span class="val">{{ selectedFlight.duration }}</span>
+              <span class="lbl">{{ selectedFlight.stops === 0 ? 'Non-stop' : selectedFlight.stops + ' Stop' }}</span>
+            </div>
+            <div class="time-box right">
+              <span class="lbl">ARR</span>
+              <span class="val">{{ selectedFlight.arrival }}</span>
+            </div>
+          </div>
+          <div class="date-row">
+            <span class="material-icons">today</span>
+            <span>{{ getFormattedDate() }}</span>
+          </div>
+          <hr class="divider">
+          <div class="price-row">
+            <span class="lbl">Total Fare</span>
+            <span class="val">₹{{ selectedFlight.price.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- No Active Flight Fallback Screen -->
+<ng-template #noFlightState>
+  <div class="no-flight-container fade-in">
+    <span class="material-icons empty-icon">sentiment_dissatisfied</span>
+    <h2>No flight selected</h2>
+    <p>You haven't selected a flight yet. Please search and select a flight before booking.</p>
+    <button class="sb-btn btn-primary" routerLink="/flights/search">Search Flights</button>
+  </div>
+</ng-template>

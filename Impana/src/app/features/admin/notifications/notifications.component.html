@@ -1,0 +1,80 @@
+<div class="notifications-page fade-in">
+  
+  <!-- Tabs bar and header actions -->
+  <div class="table-actions-row sb-card flex-between">
+    <div class="tabs-group">
+      <button class="tab-btn" [class.active]="selectedTab === 'ALL'" (click)="switchTab('ALL')">All</button>
+      <button class="tab-btn" [class.active]="selectedTab === 'CONFIRMED'" (click)="switchTab('CONFIRMED')">Airlines</button>
+      <button class="tab-btn" [class.active]="selectedTab === 'REMINDER'" (click)="switchTab('REMINDER')">Flights</button>
+      <button class="tab-btn" [class.active]="selectedTab === 'PAYMENT'" (click)="switchTab('PAYMENT')">Payments</button>
+    </div>
+
+    <button class="sb-btn btn-secondary btn-sm" (click)="markAllRead()">
+      <span class="material-icons">check_circle</span>
+      <span>Mark all as read</span>
+    </button>
+  </div>
+
+  <!-- Notifications List -->
+  <div class="notifications-list" *ngIf="!isLoading">
+    <div class="list-container" *ngIf="filteredNotifs.length > 0; else emptyState">
+      <div 
+        class="notif-card sb-card flex-between" 
+        *ngFor="let notif of filteredNotifs"
+        [class.unread]="!notif.isRead"
+      >
+        <div class="card-left">
+          <!-- Priority indicator -->
+          <span 
+            class="material-icons type-icon" 
+            [ngClass]="notif.priority?.toLowerCase() || 'low'"
+          >
+            {{ getNotifIcon(notif.type) }}
+          </span>
+
+          <div class="notif-details">
+            <div class="title-row">
+              <span class="title">{{ notif.title }}</span>
+              <span class="sb-badge priority-badge" [ngClass]="getPriorityClass(notif.priority)">
+                {{ notif.priority || 'LOW' }}
+              </span>
+              <span class="airline-tag" *ngIf="notif.airline">Airline: <code>{{ notif.airline }}</code></span>
+            </div>
+            <p class="message">{{ notif.message }}</p>
+            <span class="time">{{ formatDate(notif.date) }}</span>
+          </div>
+        </div>
+
+        <div class="card-right actions-group">
+          <button 
+            class="sb-btn btn-secondary btn-sm" 
+            *ngIf="!notif.isRead"
+            (click)="markRead(notif.id)"
+          >
+            Mark Read
+          </button>
+          <button 
+            class="icon-delete-btn" 
+            (click)="deleteNotif(notif.id)"
+            title="Delete notification"
+          >
+            <span class="material-icons">delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="notifications"
+        title="Inbox is empty"
+        message="No new operational alerts from the airline department."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading inbox alerts..."></app-loading-spinner>
+  </div>
+
+</div>

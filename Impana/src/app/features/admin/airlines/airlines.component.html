@@ -1,0 +1,180 @@
+<div class="airlines-page fade-in">
+  
+  <!-- Table filters and search controls -->
+  <div class="table-actions-row sb-card flex-between">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search by airline name or country..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <label for="statusFilter">Status:</label>
+      <select id="statusFilter" class="sb-input inline-select" [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="ALL">All Statuses</option>
+        <option value="PENDING">Pending Verification</option>
+        <option value="VERIFIED">Verified</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="SUSPENDED">Suspended</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Main Grid list table -->
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredAirlines.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Airline Name</th>
+            <th>Airline Code</th>
+            <th>Country</th>
+            <th>Contact Email</th>
+            <th>Registration Date</th>
+            <th>Verification Status</th>
+            <th>Active Flights</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let airline of filteredAirlines">
+            <!-- Airline Brand cell -->
+            <td class="bold-text">
+              <div class="airline-brand">
+                <span class="material-icons brand-icon">corporate_fare</span>
+                <span>{{ airline.name }}</span>
+              </div>
+            </td>
+            <td><code>{{ airline.code }}</code></td>
+            <td>{{ airline.country }}</td>
+            <td>{{ airline.email }}</td>
+            <td>{{ formatDate(airline.registrationDate) }}</td>
+            <td>
+              <span class="sb-badge" [ngClass]="getStatusClass(airline.status)">
+                {{ airline.status }}
+              </span>
+            </td>
+            <td class="text-center font-bold">{{ airline.flightCount }}</td>
+            <td class="text-right">
+              <div class="actions-group">
+                <button class="sb-btn btn-secondary btn-sm" [routerLink]="['/admin/airlines', airline.id]">
+                  View Details
+                </button>
+                <button 
+                  class="sb-btn btn-primary btn-sm" 
+                  *ngIf="airline.status === 'PENDING'"
+                  (click)="openVerifyConfirm(airline)"
+                >
+                  Verify
+                </button>
+                <button 
+                  class="sb-btn btn-danger btn-sm" 
+                  *ngIf="airline.status === 'PENDING'"
+                  (click)="openRejectModal(airline)"
+                >
+                  Reject
+                </button>
+                <button 
+                  class="sb-btn btn-danger btn-sm" 
+                  *ngIf="airline.status === 'VERIFIED'"
+                  (click)="openSuspendModal(airline)"
+                >
+                  Suspend
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State fallback -->
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="corporate_fare"
+        title="No registered airlines found"
+        message="Airlines requests will appear here once they register for the platform."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <!-- Loading State skeletons -->
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading airlines registry..."></app-loading-spinner>
+  </div>
+
+  <!-- Verify Confirmation Modal -->
+  <app-confirmation-modal
+    [isOpen]="showVerifyModal"
+    title="Verify Airline Registration"
+    [message]="'Are you sure you want to verify ' + selectedAirline?.name + '? This will authorize them to list flights on the platform.'"
+    icon="check_circle"
+    confirmBtnClass="btn-primary"
+    confirmText="Verify Airline"
+    (confirm)="confirmVerify()"
+    (cancel)="showVerifyModal = false"
+  ></app-confirmation-modal>
+
+  <!-- Reject Airline Modal -->
+  <div class="modal-overlay" *ngIf="showRejectModal" (click)="showRejectModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon danger">cancel</span>
+        <h3 class="modal-title">Reject Airline Verification</h3>
+      </div>
+      <div class="modal-body">
+        <p>Please select a reason for rejecting the registration request submitted by <strong>{{ selectedAirline?.name }}</strong>.</p>
+        
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="rejectReason">Rejection Reason</label>
+          <select id="rejectReason" class="sb-input" [(ngModel)]="rejectionReason">
+            <option value="" disabled selected>Select reason</option>
+            <option value="Incomplete documentation">Incomplete documentation</option>
+            <option value="Invalid license">Invalid license</option>
+            <option value="Verification failed">Verification failed</option>
+            <option value="Incorrect company information">Incorrect company information</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showRejectModal = false">Cancel</button>
+        <button class="sb-btn btn-danger" [disabled]="!rejectionReason" (click)="confirmReject()">Reject Airline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suspend Airline Modal -->
+  <div class="modal-overlay" *ngIf="showSuspendModal" (click)="showSuspendModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon danger">warning</span>
+        <h3 class="modal-title">Suspend Airline Access</h3>
+      </div>
+      <div class="modal-body">
+        <p>Suspending <strong>{{ selectedAirline?.name }}</strong> will temporarily block their flights from appearing in search results.</p>
+        
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="suspendReason">Suspension Reason</label>
+          <select id="suspendReason" class="sb-input" [(ngModel)]="suspensionReason">
+            <option value="" disabled selected>Select reason</option>
+            <option value="License expired">License expired</option>
+            <option value="Repeated schedule violations">Repeated schedule violations</option>
+            <option value="Compliance issue">Compliance issue</option>
+            <option value="Fraud investigation">Fraud investigation</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showSuspendModal = false">Cancel</button>
+        <button class="sb-btn btn-danger" [disabled]="!suspensionReason" (click)="confirmSuspend()">Suspend Airline</button>
+      </div>
+    </div>
+  </div>
+
+</div>

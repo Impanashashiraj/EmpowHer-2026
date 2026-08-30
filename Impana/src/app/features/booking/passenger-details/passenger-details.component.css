@@ -1,0 +1,335 @@
+.passenger-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Checkout Stepper UI */
+.checkout-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 2rem;
+  margin-bottom: 0.5rem;
+  gap: 1rem;
+}
+
+.checkout-stepper .step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.checkout-stepper .step .num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.checkout-stepper .step.active {
+  color: var(--primary-blue);
+}
+
+.checkout-stepper .step.active .num {
+  border-color: var(--primary-blue);
+  background-color: var(--primary-blue);
+  color: var(--white);
+}
+
+.checkout-stepper .step-line {
+  height: 2px;
+  background-color: var(--border-color);
+  width: 60px;
+}
+
+/* Main Grid */
+.passenger-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.form-column, .summary-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Fast Booking Prefill Card */
+.prefill-callout {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 5px solid var(--secondary-blue);
+  background-color: var(--info-bg);
+  padding: 1rem 1.25rem;
+}
+
+.prefill-callout .callout-icon {
+  color: var(--primary-blue);
+  font-size: 1.5rem;
+}
+
+.prefill-callout .callout-content {
+  flex-grow: 1;
+}
+
+.prefill-callout .callout-content h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.prefill-callout .callout-content p {
+  font-size: 0.8rem;
+  color: var(--text-medium);
+}
+
+.prefill-callout button {
+  align-self: center;
+}
+
+/* Passenger Card styling */
+.passenger-card h3 {
+  font-size: 1.15rem;
+  color: var(--primary-navy);
+}
+
+.passenger-card .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: -0.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.passenger-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grid-form-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.grid-form-row.col-3 {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+}
+
+.grid-form-row.col-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.textarea-input {
+  padding-left: 1rem !important; /* Overwrite input icon style spacing */
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1.5rem 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.form-actions button {
+  min-width: 130px;
+}
+
+/* Right Flight Summary */
+.flight-summary-card {
+  position: sticky;
+  top: 90px;
+}
+
+.flight-summary-card h3 {
+  font-size: 1.1rem;
+  border-bottom: 1px solid #F1F5F9;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.route-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary-navy);
+}
+
+.airline-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: -0.5rem;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 0.25rem 0;
+}
+
+.time-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-box .lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.time-box .val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.time-box.right {
+  text-align: right;
+}
+
+.duration-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.duration-box .val {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.duration-box .lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.date-row .material-icons {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-row .lbl {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.price-row .val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-orange-hover);
+}
+
+/* No Selected Flight screen */
+.no-flight-container {
+  max-width: 500px;
+  margin: 4rem auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.no-flight-container .empty-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+}
+
+.no-flight-container h2 {
+  font-size: 1.5rem;
+}
+
+.no-flight-container p {
+  color: var(--text-muted);
+}
+
+/* Responsive configurations */
+@media (max-width: 1024px) {
+  .passenger-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .checkout-stepper {
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+  .checkout-stepper .step-line {
+    width: 30px;
+  }
+  .checkout-stepper .step .lbl {
+    display: none;
+  }
+  .prefill-callout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .prefill-callout button {
+    align-self: flex-start;
+    width: 100%;
+  }
+  .grid-form-row.col-3 {
+    grid-template-columns: 1fr;
+  }
+  .grid-form-row.col-2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,105 @@
+<header class="app-header">
+  <div class="navbar-container">
+    <!-- Brand & Hamburger -->
+    <div class="left-section">
+      <button class="mobile-toggle" (click)="toggleSidebarEvent()">
+        <span class="material-icons">menu</span>
+      </button>
+      <a routerLink="/flights/search" class="logo-wrapper">
+        <span class="material-icons logo-icon">flight_takeoff</span>
+        <div class="logo-text">
+          <span class="brand-name">SkyBook</span>
+          <span class="brand-tag">journey starts here</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <a routerLink="/flights/search" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">search</span> Search Flights
+      </a>
+      <a routerLink="/trips" routerLinkActive="active" class="nav-item">
+        <span class="material-icons">luggage</span> My Trips
+      </a>
+    </nav>
+
+    <!-- Right Side Controls (Notif & Profile) -->
+    <div class="right-section" *ngIf="currentUser$ | async as user">
+      <!-- Notification Bell -->
+      <div class="notif-wrapper">
+        <button class="icon-btn" (click)="toggleNotifDropdown($event)">
+          <span class="material-icons">notifications</span>
+          <span class="badge" *ngIf="((unreadCount$ | async) || 0) > 0">
+            {{ unreadCount$ | async }}
+          </span>
+        </button>
+
+        <!-- Notifications Dropdown Popover -->
+        <div class="notif-dropdown" *ngIf="showNotifDropdown">
+          <div class="dropdown-header">
+            <h4>Notifications</h4>
+            <button class="link-btn" (click)="markAllAsRead($event)">Mark all read</button>
+          </div>
+          <div class="dropdown-body">
+            <div class="notif-list" *ngIf="recentNotifications.length > 0; else noNotifs">
+              <div 
+                class="notif-item" 
+                *ngFor="let notif of recentNotifications" 
+                [ngClass]="{ unread: !notif.isRead }"
+                (click)="readNotif(notif, $event)"
+              >
+                <span class="material-icons type-icon" [ngClass]="notif.type.toLowerCase()">
+                  {{ getNotifIcon(notif.type) }}
+                </span>
+                <div class="notif-content">
+                  <div class="notif-title">{{ notif.title }}</div>
+                  <div class="notif-msg">{{ notif.message }}</div>
+                  <div class="notif-time">{{ formatTime(notif.date) }}</div>
+                </div>
+              </div>
+            </div>
+            <ng-template #noNotifs>
+              <div class="empty-dropdown">
+                <span class="material-icons">notifications_off</span>
+                <p>All caught up!</p>
+              </div>
+            </ng-template>
+          </div>
+          <div class="dropdown-footer">
+            <a routerLink="/notifications" (click)="showNotifDropdown = false" class="view-all-link">
+              View all notifications
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile Dropdown -->
+      <div class="profile-wrapper">
+        <button class="profile-trigger" (click)="toggleProfileDropdown($event)">
+          <div class="avatar">{{ getUserInitials(user.name) }}</div>
+          <span class="username">{{ user.name.split(' ')[0] }}</span>
+          <span class="material-icons arrow-icon">arrow_drop_down</span>
+        </button>
+
+        <div class="profile-dropdown" *ngIf="showProfileDropdown">
+          <div class="dropdown-user-info">
+            <div class="info-name">{{ user.name }}</div>
+            <div class="info-email">{{ user.email }}</div>
+          </div>
+          <hr class="divider">
+          <a routerLink="/profile" (click)="showProfileDropdown = false" class="dropdown-item">
+            <span class="material-icons">account_circle</span> View Profile
+          </a>
+          <a routerLink="/trips" (click)="showProfileDropdown = false" class="dropdown-item">
+            <span class="material-icons">luggage</span> My Bookings
+          </a>
+          <hr class="divider">
+          <button (click)="logout()" class="dropdown-item logout-btn">
+            <span class="material-icons">logout</span> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

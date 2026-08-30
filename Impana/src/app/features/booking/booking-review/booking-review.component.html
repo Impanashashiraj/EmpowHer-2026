@@ -1,0 +1,153 @@
+<div class="review-page fade-in" *ngIf="flight && passenger; else errorState">
+  <!-- Checkout Stepper Tracker -->
+  <div class="checkout-stepper">
+    <div class="step completed">
+      <span class="num"><span class="material-icons">check</span></span>
+      <span class="lbl">Passenger Details</span>
+    </div>
+    <div class="step-line completed"></div>
+    <div class="step active">
+      <span class="num">2</span>
+      <span class="lbl">Review Booking</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <span class="num">3</span>
+      <span class="lbl">Payment</span>
+    </div>
+  </div>
+
+  <h2>Review your booking</h2>
+  <p class="subtitle">Please check all dates, timings, and passenger details carefully before checkout.</p>
+
+  <!-- Grid layout -->
+  <div class="review-grid">
+    <!-- Left Side: Flight & Passenger Summaries -->
+    <div class="left-column">
+      <!-- Flight Segment Summary Card -->
+      <div class="sb-card review-card">
+        <div class="card-header-row">
+          <h3>Flight Information</h3>
+          <span class="status-confirmed">SELECT</span>
+        </div>
+        
+        <div class="flight-route-box">
+          <div class="route-summary">
+            <span class="city">{{ flight.fromCity }} ({{ flight.from }})</span>
+            <span class="material-icons line-arrow">arrow_forward</span>
+            <span class="city">{{ flight.toCity }} ({{ flight.to }})</span>
+          </div>
+          <div class="airline-brand">
+            <span class="material-icons">flight</span>
+            <span>{{ flight.airline }} &bull; {{ flight.flightNumber }} &bull; {{ flight.cabin }}</span>
+          </div>
+        </div>
+
+        <div class="segment-times">
+          <div class="time-block">
+            <span class="time">{{ flight.departure }}</span>
+            <span class="date">{{ getFormattedDate() }}</span>
+            <span class="airport">{{ flight.fromCity }} — {{ flight.from }}</span>
+          </div>
+          <div class="duration-block">
+            <span class="material-icons">schedule</span>
+            <span class="val">{{ flight.duration }}</span>
+            <span class="stops">{{ flight.stops === 0 ? 'Non-stop' : flight.stops + ' Stop' }}</span>
+          </div>
+          <div class="time-block right">
+            <span class="time">{{ flight.arrival }}</span>
+            <span class="date">{{ getFormattedDate() }}</span>
+            <span class="airport">{{ flight.toCity }} — {{ flight.to }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passenger Details Card -->
+      <div class="sb-card review-card">
+        <div class="card-header-row">
+          <h3>Passenger Details</h3>
+          <button class="edit-link" routerLink="/booking/passenger">
+            <span class="material-icons">edit</span> Edit
+          </button>
+        </div>
+
+        <div class="passenger-summary-table">
+          <div class="info-row">
+            <span class="label">Name:</span>
+            <span class="value">{{ passenger.title }} {{ passenger.firstName }} {{ passenger.lastName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Date of Birth:</span>
+            <span class="value">{{ getFormattedDob() }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Mobile Number:</span>
+            <span class="value">+91 {{ passenger.mobileNumber }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Email Address:</span>
+            <span class="value">{{ passenger.email }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Billing Address:</span>
+            <span class="value">{{ passenger.address }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Sticky Pricing Summary & Confirm checkout checkbox -->
+    <div class="right-column">
+      <div class="sb-card price-card">
+        <h3>Fare Summary</h3>
+        
+        <div class="fare-rows">
+          <div class="row">
+            <span>Base Fare</span>
+            <span>₹{{ fare.baseFare.toLocaleString('en-IN') }}</span>
+          </div>
+          <div class="row">
+            <span>Taxes & Service Fees</span>
+            <span>₹{{ fare.taxes.toLocaleString('en-IN') }}</span>
+          </div>
+          <div class="row">
+            <span>Convenience Charge</span>
+            <span>₹{{ fare.convenienceFee.toLocaleString('en-IN') }}</span>
+          </div>
+          <hr class="divider">
+          <div class="row total">
+            <span>Total Amount</span>
+            <span>₹{{ fare.total.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+
+        <div class="confirm-policy-check">
+          <label class="checkbox-container">
+            <input type="checkbox" [(ngModel)]="policyConfirmed" />
+            <span class="checkmark"></span>
+            <span class="text">I confirm that all details entered match my travel passport / Government ID.</span>
+          </label>
+        </div>
+
+        <button 
+          class="sb-btn btn-accent checkout-btn" 
+          [disabled]="!policyConfirmed"
+          (click)="proceedToPayment()"
+        >
+          <span>Proceed to Payment</span>
+          <span class="material-icons">payment</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Error Fallback template -->
+<ng-template #errorState>
+  <div class="no-flight-container fade-in">
+    <span class="material-icons empty-icon">warning</span>
+    <h2>Incomplete Checkout State</h2>
+    <p>You have not finished entering passenger details. Please go back and complete the form.</p>
+    <button class="sb-btn btn-primary" routerLink="/booking/passenger">Go back to Passenger Details</button>
+  </div>
+</ng-template>

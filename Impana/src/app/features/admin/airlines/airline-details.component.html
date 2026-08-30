@@ -1,0 +1,250 @@
+<div class="airline-details-page fade-in" *ngIf="airline; else loadingState">
+  
+  <!-- Back navigation header -->
+  <div class="details-header flex-between">
+    <button class="back-btn" routerLink="/admin/airlines">
+      <span class="material-icons">arrow_back</span>
+      <span>Back to Registry</span>
+    </button>
+    <div class="header-actions">
+      <span class="sb-badge" [ngClass]="getStatusClass(airline.status)">{{ airline.status }}</span>
+    </div>
+  </div>
+
+  <div class="details-grid">
+    <!-- Left Column: Details & Documents -->
+    <div class="left-column">
+      <!-- Company metadata card -->
+      <div class="sb-card info-card">
+        <div class="card-title-row flex-between">
+          <h3>Airline Information</h3>
+          <span class="code">Code: <code>{{ airline.code }}</code></span>
+        </div>
+
+        <div class="metadata-grid">
+          <div class="meta-item">
+            <span class="lbl">Airline Name</span>
+            <span class="val">{{ airline.name }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="lbl">Registration Number</span>
+            <span class="val">{{ airline.registrationNumber }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="lbl">Country</span>
+            <span class="val">{{ airline.country }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="lbl">Registered Date</span>
+            <span class="val">{{ formatDate(airline.registrationDate) }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="lbl">Contact Email</span>
+            <span class="val">{{ airline.email }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="lbl">Contact Phone</span>
+            <span class="val">{{ airline.phone }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verification Documents Card -->
+      <div class="sb-card documents-card">
+        <h3>Submitted Documents</h3>
+        <p class="subtitle">Please audit the submitted legal business licenses and certificates below.</p>
+
+        <div class="docs-list">
+          <div class="doc-item flex-between" *ngFor="let doc of airline.documents">
+            <div class="meta-left">
+              <span class="material-icons doc-icon">description</span>
+              <div>
+                <span class="name">{{ doc.name }}</span>
+                <span class="status-marker" [ngClass]="doc.status.toLowerCase()">{{ doc.status }}</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="sb-btn btn-secondary btn-sm" (click)="mockDocAction('View', doc.name)">
+                <span class="material-icons">visibility</span> View
+              </button>
+              <button class="sb-btn btn-secondary btn-sm" (click)="mockDocAction('Download', doc.name)">
+                <span class="material-icons">download</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Request More Information Section -->
+      <div class="sb-card request-card" *ngIf="airline.status === 'PENDING'">
+        <h3>Request Additional Documents</h3>
+        <p class="subtitle">Send a notification to the airline department requesting document updates.</p>
+
+        <form [formGroup]="infoForm" (ngSubmit)="sendInfoRequest()">
+          <div class="form-group">
+            <label for="reqSubject">Subject *</label>
+            <input 
+              id="reqSubject"
+              type="text" 
+              class="sb-input" 
+              placeholder="e.g., Request for valid Air Operator Certificate" 
+              formControlName="subject"
+            />
+          </div>
+          <div class="form-group">
+            <label for="reqMsg">Required Documents Description *</label>
+            <textarea 
+              id="reqMsg"
+              rows="3" 
+              class="sb-input textarea-input" 
+              placeholder="Describe the certificates or document formats required..."
+              formControlName="message"
+            ></textarea>
+          </div>
+          <button type="submit" class="sb-btn btn-primary" [disabled]="infoForm.invalid">
+            Send Request
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column: Verification Actions and flight stats -->
+    <div class="right-column">
+      <!-- Status Operations Actions Panel -->
+      <div class="sb-card actions-panel">
+        <h3>Verification Actions</h3>
+        <hr class="divider">
+        
+        <div class="panel-buttons">
+          <button 
+            class="sb-btn btn-primary w-full" 
+            *ngIf="airline.status === 'PENDING'"
+            (click)="verify()"
+          >
+            <span class="material-icons">check_circle</span>
+            <span>Verify Airline</span>
+          </button>
+          
+          <button 
+            class="sb-btn btn-danger w-full" 
+            *ngIf="airline.status === 'PENDING'"
+            (click)="reject()"
+          >
+            <span class="material-icons">cancel</span>
+            <span>Reject Registration</span>
+          </button>
+
+          <button 
+            class="sb-btn btn-danger w-full" 
+            *ngIf="airline.status === 'VERIFIED'"
+            (click)="suspend()"
+          >
+            <span class="material-icons">warning</span>
+            <span>Suspend Access</span>
+          </button>
+          
+          <div class="status-notice" *ngIf="airline.status === 'REJECTED' || airline.status === 'SUSPENDED'">
+            <span class="material-icons">lock</span>
+            <p>Access is restricted. This airline registration is closed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini stats summary -->
+      <div class="sb-card stats-card">
+        <h3>Registry Metrics</h3>
+        <div class="stats-row flex-between">
+          <span class="lbl">Flights Listed:</span>
+          <span class="val font-bold">{{ flights.length }} flights</span>
+        </div>
+        <hr class="divider">
+        <!-- Flights listed segment -->
+        <div class="flights-mini-list" *ngIf="flights.length > 0; else noFlights">
+          <div class="flight-item-mini flex-between" *ngFor="let flight of flights">
+            <span>{{ flight.flightNumber }} ({{ flight.from }} &rarr; {{ flight.to }})</span>
+            <span class="status font-bold">{{ flight.status }}</span>
+          </div>
+        </div>
+        <ng-template #noFlights>
+          <div class="empty-list-text">No flights listed.</div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog Box Modals -->
+  <app-confirmation-modal
+    [isOpen]="showVerifyModal"
+    title="Verify Airline"
+    [message]="'Are you sure you want to verify ' + airline.name + '? This will activate their flight listing privileges.'"
+    icon="check_circle"
+    confirmBtnClass="btn-primary"
+    confirmText="Verify Airline"
+    (confirm)="confirmVerify()"
+    (cancel)="showVerifyModal = false"
+  ></app-confirmation-modal>
+
+  <!-- Rejection Modal -->
+  <div class="modal-overlay" *ngIf="showRejectModal" (click)="showRejectModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon danger">cancel</span>
+        <h3 class="modal-title">Reject Airline Verification</h3>
+      </div>
+      <div class="modal-body">
+        <p>Please enter the reason for rejecting the registration request submitted by <strong>{{ airline.name }}</strong>.</p>
+        
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="rejectReason">Rejection Reason</label>
+          <select id="rejectReason" class="sb-input" [(ngModel)]="rejectionReason">
+            <option value="Incomplete documentation">Incomplete documentation</option>
+            <option value="Invalid license">Invalid license</option>
+            <option value="Verification failed">Verification failed</option>
+            <option value="Incorrect company information">Incorrect company information</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showRejectModal = false">Cancel</button>
+        <button class="sb-btn btn-danger" [disabled]="!rejectionReason" (click)="confirmReject()">Reject Airline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suspension Modal -->
+  <div class="modal-overlay" *ngIf="showSuspendModal" (click)="showSuspendModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon danger">warning</span>
+        <h3 class="modal-title">Suspend Airline</h3>
+      </div>
+      <div class="modal-body">
+        <p>Suspending <strong>{{ airline.name }}</strong> will temporarily block their flights from user search results.</p>
+        
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="suspendReason">Suspension Reason</label>
+          <select id="suspendReason" class="sb-input" [(ngModel)]="suspensionReason">
+            <option value="License expired">License expired</option>
+            <option value="Repeated schedule violations">Repeated schedule violations</option>
+            <option value="Compliance issue">Compliance issue</option>
+            <option value="Fraud investigation">Fraud investigation</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showSuspendModal = false">Cancel</button>
+        <button class="sb-btn btn-danger" [disabled]="!suspensionReason" (click)="confirmSuspend()">Suspend Airline</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading state spinner -->
+<ng-template #loadingState>
+  <div class="sb-card loader-card" style="padding: 5rem; text-align: center;">
+    <app-loading-spinner type="spinner" message="Loading airline details..."></app-loading-spinner>
+  </div>
+</ng-template>

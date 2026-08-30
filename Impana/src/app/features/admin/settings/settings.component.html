@@ -1,0 +1,59 @@
+<div class="settings-page fade-in">
+  
+  <div class="sb-card settings-card">
+    <h3>System Preferences & Configurations</h3>
+    <p class="subtitle">Update admin notification triggers and platform bookings preferences.</p>
+    <hr class="divider">
+
+    <form (submit)="saveSettings($event)">
+      <!-- Panel section 1: Notifications -->
+      <div class="settings-section">
+        <h4>Operational Notification Subscriptions</h4>
+        <p class="section-desc">Toggle which airline alerts route directly into the operations dashboard notifications counter.</p>
+        
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="notifAirlines" name="notifAirlines">
+            <span>Airlines verification requests (Medium priority)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="notifFlights" name="notifFlights">
+            <span>New flight submissions approvals (Medium priority)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="notifReschedules" name="notifReschedules">
+            <span>Airline schedule change requests (High priority)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="notifCancellations" name="notifCancellations">
+            <span>Flight cancellations & operational compliance issues (Critical priority)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="notifPayments" name="notifPayments">
+            <span>Transaction failures & payment dispute warnings (Critical priority)</span>
+          </label>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Panel section 2: System preferences -->
+      <div class="settings-section">
+        <h4>System Preferences</h4>
+        
+        <div class="form-group select-group" style="max-width: 320px; margin-top: 1rem;">
+          <label for="themeMode">Theme Mode</label>
+          <select id="themeMode" class="sb-input" [(ngModel)]="themeMode" name="themeMode">
+            <option value="LIGHT">Corporate Light</option>
+            <option value="DARK" disabled>Classic Operations Dark (Coming Soon)</option>
+          </select>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <button type="submit" class="sb-btn btn-primary">Save Settings</button>
+    </form>
+  </div>
+
+</div>

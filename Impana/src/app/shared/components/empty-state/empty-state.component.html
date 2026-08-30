@@ -1,0 +1,12 @@
+<div class="empty-container">
+  <div class="icon-wrapper">
+    <span class="material-icons empty-icon">{{ icon }}</span>
+  </div>
+  <h3 class="empty-title">{{ title }}</h3>
+  <p class="empty-message">{{ message }}</p>
+  @if (buttonText) {
+    <button class="sb-btn btn-primary" (click)="onAction()">
+      {{ buttonText }}
+    </button>
+  }
+</div>

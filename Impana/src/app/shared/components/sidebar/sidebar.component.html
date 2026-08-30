@@ -1,0 +1,65 @@
+<!-- Overlay for mobile drawer -->
+<div class="sidebar-overlay" *ngIf="isOpen" (click)="close()"></div>
+
+<!-- Sidebar Container -->
+<aside class="app-sidebar" [ngClass]="{ open: isOpen }">
+  <!-- Top header showing user profile summary -->
+  <div class="sidebar-header" *ngIf="currentUser$ | async as user">
+    <div class="avatar">{{ getUserInitials(user.name) }}</div>
+    <div class="user-meta">
+      <span class="name">{{ user.name }}</span>
+      <span class="email">{{ user.email }}</span>
+    </div>
+    <button class="close-btn" (click)="close()">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="sidebar-nav">
+    <a 
+      routerLink="/flights/search" 
+      routerLinkActive="active" 
+      (click)="close()" 
+      class="sidebar-link"
+    >
+      <span class="material-icons">search</span>
+      <span>Search Flights</span>
+    </a>
+    <a 
+      routerLink="/trips" 
+      routerLinkActive="active" 
+      (click)="close()" 
+      class="sidebar-link"
+    >
+      <span class="material-icons">luggage</span>
+      <span>My Trips</span>
+    </a>
+    <a 
+      routerLink="/notifications" 
+      routerLinkActive="active" 
+      (click)="close()" 
+      class="sidebar-link"
+    >
+      <span class="material-icons">notifications</span>
+      <span>Notifications</span>
+    </a>
+    <a 
+      routerLink="/profile" 
+      routerLinkActive="active" 
+      (click)="close()" 
+      class="sidebar-link"
+    >
+      <span class="material-icons">account_circle</span>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Logout bottom slot -->
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="logout()">
+      <span class="material-icons">logout</span>
+      <span>Logout</span>
+    </button>
+  </div>
+</aside>

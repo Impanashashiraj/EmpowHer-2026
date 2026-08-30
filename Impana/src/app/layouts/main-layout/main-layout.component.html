@@ -1,0 +1,19 @@
+<div class="layout-wrapper">
+  <!-- Top Sticky Navigation Header -->
+  <app-navbar (toggleSidebar)="onToggleSidebar()"></app-navbar>
+
+  <div class="main-body">
+    <!-- Sidebar Navigation (Left Panel) -->
+    <app-sidebar [isOpen]="isSidebarOpen" (closeSidebar)="onCloseSidebar()"></app-sidebar>
+
+    <!-- Main Content Area (Right Panel) -->
+    <main class="content-area">
+      <div class="page-container fade-in">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+
+  <!-- Global Toast Alerts overlay container -->
+  <app-toast></app-toast>
+</div>
