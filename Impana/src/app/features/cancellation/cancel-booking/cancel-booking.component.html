@@ -1,0 +1,148 @@
+<div class="cancel-page fade-in" *ngIf="booking; else loadingState">
+  
+  <div class="cancel-header">
+    <button class="back-btn" [routerLink]="['/trips', booking.id]">
+      <span class="material-icons">arrow_back</span>
+      <span>Back to Booking Details</span>
+    </button>
+    <h2>Request Booking Cancellation</h2>
+  </div>
+
+  <div class="cancel-grid">
+    <!-- Left Column: Reason form details and calculator -->
+    <div class="form-column">
+      
+      <!-- Refund breakdown estimator box -->
+      <div class="sb-card refund-card">
+        <h3>Estimated Refund Value</h3>
+        <div class="refund-grid-row">
+          <div class="refund-cell">
+            <span class="lbl">Original Paid</span>
+            <span class="val">₹{{ booking.price.toLocaleString('en-IN') }}</span>
+          </div>
+          <div class="refund-cell font-danger">
+            <span class="lbl">Cancellation Fee (20%)</span>
+            <span class="val">- ₹{{ cancellationFee.toLocaleString('en-IN') }}</span>
+          </div>
+          <hr class="divider">
+          <div class="refund-cell font-success total">
+            <span class="lbl">Estimated Refund</span>
+            <span class="val">₹{{ refundAmount.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cancellation Reason form card -->
+      <div class="sb-card inputs-card">
+        <h3>Why are you cancelling?</h3>
+        <p class="subtitle">Please tell us the reason for your cancellation. This helps us improve our services.</p>
+
+        <form [formGroup]="cancelForm" (ngSubmit)="confirmCancel()">
+          <div class="form-group select-group">
+            <label for="reason">Cancellation Reason *</label>
+            <div class="input-container">
+              <span class="material-icons input-icon">help_outline</span>
+              <select id="reason" class="sb-input" formControlName="reason">
+                <option value="" disabled selected>Select a reason</option>
+                <option value="change">Change of travel plans</option>
+                <option value="medical">Medical emergency / illness</option>
+                <option value="weather">Flight delays / Weather conditions</option>
+                <option value="other">Other reason</option>
+              </select>
+            </div>
+            <div *ngIf="isFieldInvalid('reason')" class="error-message">
+              <span class="material-icons">error_outline</span>
+              <span>Cancellation reason is required</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="comments">Additional comments (Optional)</label>
+            <textarea
+              id="comments"
+              rows="4"
+              class="sb-input textarea-input"
+              placeholder="Provide any additional comments here..."
+              formControlName="comments"
+            ></textarea>
+          </div>
+
+          <div class="checkbox-container">
+            <label class="check-label">
+              <input type="checkbox" formControlName="agreed" />
+              <span>I agree that this action is permanent and subject to 20% cancellation fees.</span>
+            </label>
+            <div *ngIf="isFieldInvalid('agreed')" class="error-message">
+              <span class="material-icons">error_outline</span>
+              <span>You must agree to the terms to proceed</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="sb-btn btn-secondary" [routerLink]="['/trips', booking.id]">
+              Keep My Ticket
+            </button>
+            <button type="submit" class="sb-btn btn-danger" [disabled]="cancelForm.invalid">
+              Cancel My Booking
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Brief Flight Info -->
+    <div class="summary-column">
+      <div class="sb-card flight-summary-card">
+        <h3>Ticket Summary</h3>
+        <div class="summary-details">
+          <div class="route-header">
+            <span class="city">{{ booking.flight.fromCity }}</span>
+            <span class="material-icons font-sm">arrow_forward</span>
+            <span class="city">{{ booking.flight.toCity }}</span>
+          </div>
+          <div class="airline-text">
+            {{ booking.flight.airline }} &bull; {{ booking.flight.flightNumber }}
+          </div>
+          <hr class="divider">
+          <div class="time-meta-row">
+            <div class="time-box">
+              <span class="lbl">DEP</span>
+              <span class="val">{{ booking.flight.departure }}</span>
+            </div>
+            <div class="duration-box">
+              <span class="val">{{ booking.flight.duration }}</span>
+              <span class="lbl">Stops: {{ booking.flight.stops }}</span>
+            </div>
+            <div class="time-box right">
+              <span class="lbl">ARR</span>
+              <span class="val">{{ booking.flight.arrival }}</span>
+            </div>
+          </div>
+          <div class="date-row">
+            <span class="material-icons">today</span>
+            <span>Date: {{ getFormattedDate() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Modal confirmation -->
+  <app-confirmation-modal
+    [isOpen]="showConfirmModal"
+    title="Cancel Flight Booking"
+    message="This will immediately void your ticket and calculate a 20% penalty. A refund of ₹{{ refundAmount.toLocaleString('en-IN') }} will be processed. Are you sure you want to proceed?"
+    icon="warning"
+    confirmText="Yes, Cancel Booking"
+    cancelText="No, Keep Ticket"
+    (confirm)="executeCancellation()"
+    (cancel)="showConfirmModal = false"
+  ></app-confirmation-modal>
+
+</div>
+
+<!-- Loading state spinner -->
+<ng-template #loadingState>
+  <app-loading-spinner type="spinner" message="Loading cancellation details..."></app-loading-spinner>
+</ng-template>

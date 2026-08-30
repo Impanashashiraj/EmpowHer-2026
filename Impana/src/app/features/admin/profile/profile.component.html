@@ -1,0 +1,75 @@
+<div class="profile-page fade-in" *ngIf="currentAdmin">
+  
+  <div class="profile-grid">
+    <!-- Left card: admin details -->
+    <div class="profile-card sb-card">
+      <div class="avatar-large">{{ currentAdmin.name[0] }}</div>
+      <h3>{{ currentAdmin.name }}</h3>
+      <p class="role-badge">System Administrator</p>
+      
+      <div class="profile-details-list">
+        <div class="detail-row">
+          <span class="lbl">Email Address</span>
+          <span class="val">{{ currentAdmin.email }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="lbl">Mobile Number</span>
+          <span class="val">{{ currentAdmin.mobile }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="lbl">Office Location</span>
+          <span class="val">SkyBook Corporate HQ, Bengaluru</span>
+        </div>
+        <div class="detail-row">
+          <span class="lbl">Last Authentication Session</span>
+          <span class="val">Today, 10:15 AM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right card: forms to change password -->
+    <div class="forms-card sb-card">
+      <h3>Change Console Password</h3>
+      <p class="subtitle">Update security parameters to access administrative privileges.</p>
+      <hr class="divider">
+
+      <form [formGroup]="passwordForm" (ngSubmit)="updatePassword()">
+        <div class="form-group">
+          <label for="oldPwd">Current Password *</label>
+          <input 
+            type="password" 
+            id="oldPwd" 
+            class="sb-input" 
+            placeholder="Enter old password" 
+            formControlName="oldPassword"
+          />
+        </div>
+        <div class="form-group">
+          <label for="newPwd">New Password *</label>
+          <input 
+            type="password" 
+            id="newPwd" 
+            class="sb-input" 
+            placeholder="Enter new password" 
+            formControlName="newPassword"
+          />
+        </div>
+        <div class="form-group">
+          <label for="confPwd">Confirm New Password *</label>
+          <input 
+            type="password" 
+            id="confPwd" 
+            class="sb-input" 
+            placeholder="Re-enter new password" 
+            formControlName="confirmPassword"
+          />
+        </div>
+        
+        <button type="submit" class="sb-btn btn-primary" [disabled]="passwordForm.invalid">
+          Update Security Credentials
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,79 @@
+<div class="reports-page fade-in" *ngIf="summary; else loadingState">
+  
+  <!-- Header row with CSV downloads button -->
+  <div class="reports-header flex-between sb-card">
+    <div>
+      <h3>Platform Performance Summary</h3>
+      <p class="subtitle">Detailed overview of ticket transaction and cancellation records across the network.</p>
+    </div>
+    <button class="sb-btn btn-primary" (click)="exportReport()">
+      <span class="material-icons">download</span>
+      <span>Export CSV Report</span>
+    </button>
+  </div>
+
+  <div class="reports-grid">
+    <!-- Revenue panel -->
+    <div class="report-card sb-card">
+      <span class="material-icons icon blue">account_balance_wallet</span>
+      <span class="lbl">Aggregate Gross Revenue</span>
+      <h3 class="val">₹{{ summary.totalRevenue.toLocaleString('en-IN') }}</h3>
+      <span class="desc">Cumulative fare total (cancellations excluded).</span>
+    </div>
+
+    <!-- Bookings count panel -->
+    <div class="report-card sb-card">
+      <span class="material-icons icon sky">receipt_long</span>
+      <span class="lbl">Total Tickets Reserved</span>
+      <h3 class="val">{{ summary.totalBookings }}</h3>
+      <span class="desc">Includes confirmed, completed, and cancelled tickets.</span>
+    </div>
+
+    <!-- Refunds panel -->
+    <div class="report-card sb-card">
+      <span class="material-icons icon danger">cancel_presentation</span>
+      <span class="lbl">Total Cash Refunded</span>
+      <h3 class="val">₹{{ summary.totalRefunds.toLocaleString('en-IN') }}</h3>
+      <span class="desc">Penalized refund allocations (80% net returned value).</span>
+    </div>
+
+    <!-- Cancellation rates panel -->
+    <div class="report-card sb-card">
+      <span class="material-icons icon orange">query_stats</span>
+      <span class="lbl">Cancellation Rate</span>
+      <h3 class="val">{{ summary.cancellationRate }}%</h3>
+      <span class="desc">Percentage of cancelled tickets relative to bookings.</span>
+    </div>
+  </div>
+
+  <!-- Popular metrics splits -->
+  <div class="analytics-row-split" style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="sb-card metrics-table-card">
+      <h3>Airline Gross Sales Breakdown</h3>
+      <div class="simple-metric-table">
+        <div class="metric-row flex-between" *ngFor="let airline of getSalesKeys()">
+          <span>{{ airline }}</span>
+          <span class="font-bold">₹{{ summary.airlineSales[airline].toLocaleString('en-IN') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-card metrics-table-card">
+      <h3>Popular Route Volume Breakdown</h3>
+      <div class="simple-metric-table">
+        <div class="metric-row flex-between" *ngFor="let route of getRouteKeys()">
+          <span>{{ route }}</span>
+          <span class="font-bold">{{ summary.routeSales[route] }} bookings</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading state spinner -->
+<ng-template #loadingState>
+  <div class="sb-card loader-card" style="padding: 5rem; text-align: center;">
+    <app-loading-spinner type="spinner" message="Aggregating metric registries..."></app-loading-spinner>
+  </div>
+</ng-template>

@@ -1,0 +1,150 @@
+.table-actions-row {
+  background-color: var(--white);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.tabs-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-medium);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--primary-blue);
+}
+
+.tab-btn.active {
+  color: var(--primary-blue);
+  border-bottom-color: var(--primary-blue);
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notif-card {
+  padding: 1.25rem 1.75rem;
+  background-color: var(--white);
+  border-left: 4px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  transition: var(--transition-fast);
+}
+
+.notif-card.unread {
+  background-color: #F8FAFC;
+  border-left-color: var(--secondary-blue);
+}
+
+.card-left {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+.type-icon {
+  font-size: 1.75rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.type-icon.critical { color: var(--danger); }
+.type-icon.high { color: var(--warning); }
+.type-icon.medium { color: var(--info); }
+.type-icon.low { color: var(--text-muted); }
+
+.notif-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.title-row .title {
+  font-size: 0.95rem;
+  font-weight: 750;
+  color: var(--primary-navy);
+}
+
+.priority-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+}
+
+.airline-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.message {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.time {
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.icon-delete-btn:hover {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.loader-card {
+  padding: 3rem;
+  text-align: center;
+}

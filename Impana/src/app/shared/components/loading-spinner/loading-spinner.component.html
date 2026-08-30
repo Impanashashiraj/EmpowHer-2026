@@ -1,0 +1,71 @@
+@if (type === 'spinner') {
+  <div class="spinner-container">
+    <div class="spinner"></div>
+    @if (message) {
+      <p class="spinner-message">{{ message }}</p>
+    }
+  </div>
+} @else if (type === 'flight-card-skeleton') {
+  <div class="skeleton-list">
+    @for (i of [1, 2, 3]; track i) {
+      <div class="skeleton-card">
+        <div class="skeleton-row header">
+          <div class="skeleton logoCircle circle"></div>
+          <div class="skeleton textLine short"></div>
+          <div class="skeleton badgeLine"></div>
+        </div>
+        <div class="skeleton-row body">
+          <div class="skeleton-col">
+            <div class="skeleton textLine medium"></div>
+            <div class="skeleton textLine short"></div>
+          </div>
+          <div class="skeleton-col center">
+            <div class="skeleton textLine short"></div>
+            <div class="skeleton dividerLine"></div>
+            <div class="skeleton textLine short"></div>
+          </div>
+          <div class="skeleton-col">
+            <div class="skeleton textLine medium"></div>
+            <div class="skeleton textLine short"></div>
+          </div>
+          <div class="skeleton-col right">
+            <div class="skeleton textLine medium"></div>
+            <div class="skeleton buttonLine"></div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+} @else if (type === 'details-skeleton') {
+  <div class="skeleton-details">
+    <div class="details-header">
+      <div class="skeleton textLine medium"></div>
+      <div class="skeleton textLine long"></div>
+    </div>
+    <div class="details-grid">
+      <div class="left-section">
+        <div class="skeleton-card info-card">
+          <div class="skeleton textLine long"></div>
+          <div class="skeleton textLine medium"></div>
+          <div class="skeleton textLine short"></div>
+        </div>
+        <div class="skeleton-card tabs-card">
+          <div class="skeleton-tabs">
+            <div class="skeleton tabItem"></div>
+            <div class="skeleton tabItem"></div>
+            <div class="skeleton tabItem"></div>
+          </div>
+          <div class="skeleton textLine long"></div>
+          <div class="skeleton textLine long"></div>
+        </div>
+      </div>
+      <div class="right-section">
+        <div class="skeleton-card summary-card">
+          <div class="skeleton textLine medium"></div>
+          <div class="skeleton textLine long"></div>
+          <div class="skeleton buttonLine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

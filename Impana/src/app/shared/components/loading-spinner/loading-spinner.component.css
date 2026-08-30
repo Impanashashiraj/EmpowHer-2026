@@ -1,0 +1,149 @@
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-message {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--text-medium);
+  font-size: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Skeleton Styles */
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.skeleton-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.skeleton-row.header {
+  border-bottom: 1px solid var(--bg-hover);
+  padding-bottom: 0.75rem;
+}
+
+.skeleton-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.skeleton-col.center {
+  align-items: center;
+  flex: 1.5;
+}
+
+.skeleton-col.right {
+  align-items: flex-end;
+}
+
+/* Elements */
+.textLine {
+  height: 14px;
+  margin-bottom: 4px;
+}
+
+.textLine.short { width: 40%; }
+.textLine.medium { width: 70%; }
+.textLine.long { width: 95%; }
+
+.logoCircle {
+  width: 36px;
+  height: 36px;
+}
+
+.badgeLine {
+  width: 80px;
+  height: 20px;
+  margin-left: auto;
+}
+
+.dividerLine {
+  width: 80%;
+  height: 4px;
+}
+
+.buttonLine {
+  width: 110px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+}
+
+/* Details Skeleton Layout */
+.skeleton-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.left-section, .right-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.skeleton-tabs {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tabItem {
+  width: 80px;
+  height: 25px;
+}
+
+.summary-card {
+  min-height: 200px;
+}

@@ -1,0 +1,265 @@
+.trips-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.trips-header h2 {
+  font-size: 1.5rem;
+  color: var(--primary-navy);
+}
+
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sort-wrapper label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sort-wrapper .inline-select {
+  width: 220px;
+  height: 38px;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  background-color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Tabs buttons styling */
+.trips-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+  padding: 0.5rem 1.25rem;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-dark);
+  background-color: var(--bg-hover);
+}
+
+.tab-btn.active {
+  color: var(--primary-blue);
+  background-color: var(--info-bg);
+}
+
+/* Bookings Card representation */
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.booking-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: var(--white);
+}
+
+.booking-card .card-header {
+  border-bottom: 1px solid #F1F5F9;
+  padding-bottom: 0.75rem;
+}
+
+.booking-card .card-header .meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.booking-card .card-header .meta-left .ref-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.booking-card .card-header .meta-left .ref-val {
+  font-weight: 850;
+  color: var(--primary-navy);
+  letter-spacing: 0.05em;
+}
+
+.card-body {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.airline-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 150px;
+}
+
+.airline-brand .logo-box {
+  width: 34px;
+  height: 34px;
+  background-color: var(--bg-light);
+  color: var(--primary-blue);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.airline-brand .logo-box .material-icons {
+  font-size: 1.25rem;
+  transform: rotate(90deg);
+}
+
+.airline-brand .brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.airline-brand .brand-text .name {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.airline-brand .brand-text .no {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.timeline-meta {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.slot .time {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.slot .station {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.slot.center {
+  align-items: center;
+  flex: 1.2;
+  color: var(--text-muted);
+}
+
+.slot.text-right {
+  text-align: right;
+}
+
+.divider-line {
+  width: 80%;
+  height: 2px;
+  background-color: var(--border-color);
+  margin: 0.2rem 0;
+  position: relative;
+}
+
+.divider-line::before, .divider-line::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  position: absolute;
+  top: -1px;
+}
+
+.divider-line::before { left: 0; }
+.divider-line::after { right: 0; }
+
+.duration {
+  font-size: 0.725rem;
+  font-weight: 600;
+}
+
+.stops {
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.card-footer {
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.75rem;
+}
+
+.card-footer .price-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-footer .price-info .lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.card-footer .price-info .val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.card-footer .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+}
+
+/* Responsive configurations */
+@media (max-width: 768px) {
+  .card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .card-footer .actions {
+    width: 100%;
+  }
+  .card-footer .actions button {
+    flex: 1;
+  }
+}

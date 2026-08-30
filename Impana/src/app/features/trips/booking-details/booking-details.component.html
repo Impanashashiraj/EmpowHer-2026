@@ -1,0 +1,152 @@
+<div class="trip-details-page fade-in" *ngIf="booking; else loadingState">
+  
+  <!-- Back navigation row -->
+  <div class="details-header flex-between">
+    <button class="back-btn" routerLink="/trips">
+      <span class="material-icons">arrow_back</span>
+      <span>Back to My Trips</span>
+    </button>
+    <h2>Booking Details</h2>
+  </div>
+
+  <!-- Main grid columns -->
+  <div class="details-grid">
+    <!-- Left Column: Flight details and passenger list -->
+    <div class="left-column">
+      <!-- Tracker Progress Checkpoints Bar -->
+      <div class="sb-card tracking-card" *ngIf="booking.status !== 'CANCELLED'">
+        <h3>Journey Timeline</h3>
+        
+        <div class="timeline-bar">
+          <div class="timeline-step completed">
+            <span class="dot"></span>
+            <div class="meta">
+              <span class="title">Booked</span>
+              <span class="date">{{ getFormattedBookingDate() }}</span>
+            </div>
+          </div>
+          <div class="timeline-line completed"></div>
+          <div class="timeline-step" [ngClass]="{ completed: isStepActive('gate') }">
+            <span class="dot"></span>
+            <div class="meta">
+              <span class="title">Terminal Gate Open</span>
+              <span class="date">Gate 12B &bull; 2h prior</span>
+            </div>
+          </div>
+          <div class="timeline-line" [ngClass]="{ completed: isStepActive('boarding') }"></div>
+          <div class="timeline-step" [ngClass]="{ completed: isStepActive('boarding') }">
+            <span class="dot"></span>
+            <div class="meta">
+              <span class="title">Boarding</span>
+              <span class="date">Starts {{ booking.flight.departure }}</span>
+            </div>
+          </div>
+          <div class="timeline-line" [ngClass]="{ completed: isStepActive('arrived') }"></div>
+          <div class="timeline-step" [ngClass]="{ completed: isStepActive('arrived') }">
+            <span class="dot"></span>
+            <div class="meta">
+              <span class="title">Arrived</span>
+              <span class="date">Terminal {{ booking.flight.toCity }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Flight Details Card -->
+      <div class="sb-card flight-card">
+        <div class="airline-header flex-between">
+          <div class="airline-info">
+            <span class="material-icons">flight</span>
+            <div>
+              <span class="name">{{ booking.flight.airline }}</span>
+              <span class="no">{{ booking.flight.flightNumber }} &bull; {{ booking.flight.cabin }}</span>
+            </div>
+          </div>
+          <app-status-badge [status]="booking.status"></app-status-badge>
+        </div>
+
+        <div class="route-timeline flex-between">
+          <div class="node text-left">
+            <span class="time">{{ booking.flight.departure }}</span>
+            <span class="airport">{{ booking.flight.fromCity }} ({{ booking.flight.from }})</span>
+            <span class="date">{{ getFormattedFlightDate() }}</span>
+          </div>
+
+          <div class="node-graphic">
+            <span class="duration">{{ booking.flight.duration }}</span>
+            <div class="bar">
+              <span class="dot"></span>
+              <span class="line"></span>
+              <span class="dot"></span>
+            </div>
+            <span class="stops">{{ booking.flight.stops === 0 ? 'Non-stop' : booking.flight.stops + ' Stop' }}</span>
+          </div>
+
+          <div class="node text-right">
+            <span class="time">{{ booking.flight.arrival }}</span>
+            <span class="airport">{{ booking.flight.toCity }} ({{ booking.flight.to }})</span>
+            <span class="date">{{ getFormattedFlightDate() }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passenger Details Card -->
+      <div class="sb-card passenger-card">
+        <h3>Passenger Information</h3>
+        <div class="passenger-details-row">
+          <span class="material-icons avatar-icon">account_circle</span>
+          <div class="passenger-meta">
+            <span class="name">{{ booking.passenger.title }} {{ booking.passenger.firstName }} {{ booking.passenger.lastName }}</span>
+            <span class="contact">Mobile: +91 {{ booking.passenger.mobileNumber }} &bull; Email: {{ booking.passenger.email }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Pricing details summary and printable tickets -->
+    <div class="right-column">
+      <div class="sb-card receipt-card">
+        <h3>Receipt & Actions</h3>
+        
+        <div class="receipt-breakdown">
+          <div class="row">
+            <span>Ticket Price</span>
+            <span>₹{{ booking.price.toLocaleString('en-IN') }}</span>
+          </div>
+          <div class="row">
+            <span>Payment Method</span>
+            <span>{{ booking.paymentMethod }}</span>
+          </div>
+          <hr class="divider">
+          <div class="row total-row">
+            <span>Total Paid</span>
+            <span>₹{{ booking.price.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Cancel/Print Action triggers -->
+        <div class="action-buttons">
+          <button class="sb-btn btn-secondary w-full" (click)="viewBoardingPass()">
+            <span class="material-icons">confirmation_number</span>
+            <span>View Boarding Pass</span>
+          </button>
+          
+          <button 
+            class="sb-btn btn-danger w-full" 
+            *ngIf="booking.status === 'CONFIRMED'"
+            [routerLink]="['/trips', booking.id, 'cancel']"
+          >
+            <span class="material-icons">cancel</span>
+            <span>Cancel Flight</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading state spinner -->
+<ng-template #loadingState>
+  <app-loading-spinner type="spinner" message="Loading trip details..."></app-loading-spinner>
+</ng-template>

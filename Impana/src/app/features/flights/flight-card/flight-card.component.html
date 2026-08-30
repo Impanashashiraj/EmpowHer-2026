@@ -1,0 +1,66 @@
+<div class="sb-card flight-card-wrapper interactive">
+  <!-- Flight Summary Top -->
+  <div class="card-top">
+    <div class="airline-brand">
+      <div class="airline-logo-box">
+        <span class="material-icons logo-icon">flight</span>
+      </div>
+      <div class="brand-meta">
+        <span class="airline-name">{{ flight.airline }}</span>
+        <span class="flight-number">{{ flight.flightNumber }}</span>
+      </div>
+    </div>
+
+    <div class="cabin-badge">
+      {{ flight.cabin }}
+    </div>
+  </div>
+
+  <!-- Flight Timeline Middle -->
+  <div class="card-mid">
+    <!-- Departure Slot -->
+    <div class="timeline-slot text-left">
+      <span class="time">{{ flight.departure }}</span>
+      <span class="airport">{{ flight.from }}</span>
+      <span class="city">{{ flight.fromCity }}</span>
+    </div>
+
+    <!-- Duration Slot -->
+    <div class="timeline-duration">
+      <span class="duration">{{ flight.duration }}</span>
+      <div class="stops-bar">
+        <span class="bullet" [ngClass]="{ 'active': flight.stops > 0 }"></span>
+        <span class="line"></span>
+        <span class="bullet" [ngClass]="{ 'active': flight.stops > 1 }"></span>
+      </div>
+      <span class="stops-text">{{ getStopsLabel() }}</span>
+    </div>
+
+    <!-- Arrival Slot -->
+    <div class="timeline-slot text-right">
+      <span class="time">{{ flight.arrival }}</span>
+      <span class="airport">{{ flight.to }}</span>
+      <span class="city">{{ flight.toCity }}</span>
+    </div>
+  </div>
+
+  <!-- Card Footer Pricing & CTA -->
+  <div class="card-bottom">
+    <div class="amenities-row">
+      <span class="amenity-tag" *ngFor="let amenity of flight.amenities?.slice(0, 2)">
+        {{ amenity }}
+      </span>
+    </div>
+
+    <div class="price-cta">
+      <div class="price-box">
+        <span class="price-label">Price per adult</span>
+        <span class="price">₹{{ flight.price.toLocaleString('en-IN') }}</span>
+      </div>
+      <button class="sb-btn btn-primary cta-btn" (click)="onViewDetails()">
+        <span>View Details</span>
+        <span class="material-icons btn-icon">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>

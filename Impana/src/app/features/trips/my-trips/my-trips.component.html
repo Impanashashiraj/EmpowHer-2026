@@ -1,0 +1,117 @@
+<div class="trips-page fade-in">
+  
+  <div class="trips-header flex-between">
+    <h2>My Trips</h2>
+    <div class="sort-wrapper">
+      <label for="sortSelect">Sort By:</label>
+      <select id="sortSelect" class="sb-input inline-select" (change)="onSortChange($event)">
+        <option value="dateDesc">Booking Date: New to Old</option>
+        <option value="dateAsc">Booking Date: Old to New</option>
+        <option value="priceDesc">Price: High to Low</option>
+        <option value="priceAsc">Price: Low to High</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Navigation tabs -->
+  <div class="trips-tabs">
+    <button 
+      class="tab-btn" 
+      [ngClass]="{ active: activeTab === 'upcoming' }"
+      (click)="switchTab('upcoming')"
+    >
+      Upcoming
+    </button>
+    <button 
+      class="tab-btn" 
+      [ngClass]="{ active: activeTab === 'completed' }"
+      (click)="switchTab('completed')"
+    >
+      Completed
+    </button>
+    <button 
+      class="tab-btn" 
+      [ngClass]="{ active: activeTab === 'cancelled' }"
+      (click)="switchTab('cancelled')"
+    >
+      Cancelled
+    </button>
+  </div>
+
+  <!-- Bookings list -->
+  <div class="bookings-list" *ngIf="filteredBookings.length > 0; else emptyState">
+    <div class="booking-card sb-card" *ngFor="let booking of filteredBookings">
+      
+      <!-- Card Header row -->
+      <div class="card-header flex-between">
+        <div class="meta-left">
+          <span class="ref-label">Booking Ref:</span>
+          <span class="ref-val">{{ booking.bookingReference }}</span>
+        </div>
+        <app-status-badge [status]="booking.status"></app-status-badge>
+      </div>
+
+      <!-- Card Body timeline representation -->
+      <div class="card-body">
+        <div class="airline-brand">
+          <div class="logo-box">
+            <span class="material-icons">flight</span>
+          </div>
+          <div class="brand-text">
+            <span class="name">{{ booking.flight.airline }}</span>
+            <span class="no">{{ booking.flight.flightNumber }}</span>
+          </div>
+        </div>
+
+        <div class="timeline-meta flex-between">
+          <div class="slot text-left">
+            <span class="time">{{ booking.flight.departure }}</span>
+            <span class="station">{{ booking.flight.fromCity }} ({{ booking.flight.from }})</span>
+          </div>
+          <div class="slot center">
+            <span class="duration">{{ booking.flight.duration }}</span>
+            <span class="divider-line"></span>
+            <span class="stops">{{ booking.flight.stops === 0 ? 'Non-stop' : booking.flight.stops + ' Stop' }}</span>
+          </div>
+          <div class="slot text-right">
+            <span class="time">{{ booking.flight.arrival }}</span>
+            <span class="station">{{ booking.flight.toCity }} ({{ booking.flight.to }})</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Footer details -->
+      <div class="card-footer flex-between">
+        <div class="price-info">
+          <span class="lbl">Paid Amount</span>
+          <span class="val">₹{{ booking.price.toLocaleString('en-IN') }}</span>
+        </div>
+
+        <div class="actions">
+          <button class="sb-btn btn-secondary btn-sm" [routerLink]="['/trips', booking.id]">
+            <span>View Details</span>
+          </button>
+          <button 
+            class="sb-btn btn-danger btn-sm" 
+            *ngIf="booking.status === 'CONFIRMED'"
+            [routerLink]="['/trips', booking.id, 'cancel']"
+          >
+            <span>Cancel Booking</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab empty state handler -->
+  <ng-template #emptyState>
+    <app-empty-state
+      [icon]="getEmptyIcon()"
+      [title]="getEmptyTitle()"
+      [message]="getEmptyMessage()"
+      buttonText="Search Flights"
+      (action)="goToSearch()"
+    ></app-empty-state>
+  </ng-template>
+
+</div>

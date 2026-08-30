@@ -1,0 +1,193 @@
+<div class="search-hero-container fade-in">
+  <!-- Hero Banner -->
+  <div class="hero-section">
+    <h1>Find your perfect flight</h1>
+    <p>Compare flights and book your journey with ease.</p>
+  </div>
+
+  <!-- Search Box Card -->
+  <div class="sb-card search-card">
+    <form [formGroup]="searchForm" (ngSubmit)="onSearchSubmit()">
+      
+      <!-- Radio controls for trip type -->
+      <div class="trip-types">
+        <label class="radio-label">
+          <input type="radio" value="oneway" formControlName="tripType" (change)="onTripTypeChange()" />
+          <span class="custom-radio"></span>
+          <span>One Way</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" value="roundtrip" formControlName="tripType" (change)="onTripTypeChange()" />
+          <span class="custom-radio"></span>
+          <span>Round Trip</span>
+        </label>
+      </div>
+
+      <!-- Locations inputs and dates -->
+      <div class="search-grid">
+        <!-- From Selection -->
+        <div class="form-group select-group">
+          <label for="fromLocation">From</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">flight_takeoff</span>
+            <select id="fromLocation" class="sb-input" formControlName="from">
+              <option value="" disabled selected>Select origin</option>
+              <option *ngFor="let airport of airports" [value]="airport.code">
+                {{ airport.city }} ({{ airport.code }}) — {{ airport.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="swap-action">
+          <button type="button" class="swap-btn" (click)="swapLocations()" aria-label="Swap locations">
+            <span class="material-icons">swap_horiz</span>
+          </button>
+        </div>
+
+        <!-- To Selection -->
+        <div class="form-group select-group">
+          <label for="toLocation">To</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">flight_land</span>
+            <select id="toLocation" class="sb-input" formControlName="to">
+              <option value="" disabled selected>Select destination</option>
+              <option *ngFor="let airport of airports" [value]="airport.code">
+                {{ airport.city }} ({{ airport.code }}) — {{ airport.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Departure Date -->
+        <div class="form-group">
+          <label for="depDate">Departure Date</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">today</span>
+            <input
+              id="depDate"
+              type="date"
+              class="sb-input"
+              formControlName="departureDate"
+              [min]="minDate"
+            />
+          </div>
+        </div>
+
+        <!-- Return Date -->
+        <div class="form-group" [ngClass]="{ disabled: searchForm.get('tripType')?.value === 'oneway' }">
+          <label for="retDate">Return Date</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">today</span>
+            <input
+              id="retDate"
+              type="date"
+              class="sb-input"
+              formControlName="returnDate"
+              [min]="searchForm.get('departureDate')?.value || minDate"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Passenger Count and Cabin Selection Row -->
+      <div class="search-bottom-row">
+        <!-- Passenger Popover Selector -->
+        <div class="form-group passengers-popover-wrapper">
+          <label>Passengers</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">groups</span>
+            <button type="button" class="sb-input text-left" (click)="togglePassengerPopover($event)">
+              {{ getPassengerSummaryText() }}
+            </button>
+          </div>
+
+          <!-- Floating Popover Panel -->
+          <div class="passenger-popover sb-card" *ngIf="showPassengerPopover">
+            <div class="popover-row">
+              <div class="label-meta">
+                <span class="title">Adults</span>
+                <span class="sub">Age 12+</span>
+              </div>
+              <div class="counter-actions">
+                <button type="button" class="counter-btn" (click)="decrementPassenger('adults')" [disabled]="searchForm.get('adults')?.value <= 1">-</button>
+                <span class="count">{{ searchForm.get('adults')?.value }}</span>
+                <button type="button" class="counter-btn" (click)="incrementPassenger('adults')">+</button>
+              </div>
+            </div>
+            <div class="popover-row">
+              <div class="label-meta">
+                <span class="title">Children</span>
+                <span class="sub">Age 2-11</span>
+              </div>
+              <div class="counter-actions">
+                <button type="button" class="counter-btn" (click)="decrementPassenger('children')" [disabled]="searchForm.get('children')?.value <= 0">-</button>
+                <span class="count">{{ searchForm.get('children')?.value }}</span>
+                <button type="button" class="counter-btn" (click)="incrementPassenger('children')">+</button>
+              </div>
+            </div>
+            <div class="popover-row">
+              <div class="label-meta">
+                <span class="title">Infants</span>
+                <span class="sub">Under age 2</span>
+              </div>
+              <div class="counter-actions">
+                <button type="button" class="counter-btn" (click)="decrementPassenger('infants')" [disabled]="searchForm.get('infants')?.value <= 0">-</button>
+                <span class="count">{{ searchForm.get('infants')?.value }}</span>
+                <button type="button" class="counter-btn" (click)="incrementPassenger('infants')">+</button>
+              </div>
+            </div>
+            <div class="popover-actions">
+              <button type="button" class="sb-btn btn-primary btn-sm" (click)="showPassengerPopover = false">Done</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cabin Select Box -->
+        <div class="form-group select-group">
+          <label for="cabinClass">Cabin Class</label>
+          <div class="input-container">
+            <span class="material-icons input-icon">airline_seat_recline_extra</span>
+            <select id="cabinClass" class="sb-input" formControlName="cabinClass">
+              <option value="Economy">Economy</option>
+              <option value="Premium Economy">Premium Economy</option>
+              <option value="Business">Business</option>
+              <option value="First Class">First Class</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Search Action CTA -->
+        <div class="search-action-wrapper">
+          <button type="submit" class="sb-btn btn-accent search-btn">
+            <span class="material-icons">search</span>
+            <span>Search Flights</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Popular Destinations Section -->
+  <section class="popular-routes">
+    <h3 class="section-title">Popular Domestic Routes</h3>
+    <div class="routes-grid">
+      <div 
+        class="route-card sb-card interactive" 
+        *ngFor="let route of popularRoutes" 
+        (click)="selectPopularRoute(route)"
+      >
+        <div class="route-header">
+          <span class="city">{{ route.fromCity }}</span>
+          <span class="material-icons arrow">trending_flat</span>
+          <span class="city">{{ route.toCity }}</span>
+        </div>
+        <div class="route-body">
+          <span class="airport-codes">{{ route.from }} → {{ route.to }}</span>
+          <span class="price-tag">from ₹{{ route.price.toLocaleString('en-IN') }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

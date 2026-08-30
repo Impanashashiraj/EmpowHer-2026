@@ -1,0 +1,353 @@
+.confirmation-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  padding-bottom: 3rem;
+}
+
+/* Top Success banner */
+.success-banner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+.success-banner .check-icon {
+  font-size: 3.5rem;
+  color: var(--success);
+}
+
+.success-banner h1 {
+  font-size: 1.85rem;
+  color: var(--primary-navy);
+}
+
+.success-banner p {
+  font-size: 0.95rem;
+  color: var(--text-medium);
+}
+
+/* Boarding Pass Ticket designs */
+.ticket-container {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-premium);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 700px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-header {
+  background: linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-blue) 100%);
+  color: var(--white);
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ticket-header .brand-icon {
+  color: var(--secondary-blue);
+  transform: rotate(45deg);
+  font-size: 1.5rem;
+}
+
+.ticket-header .brand-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.ticket-header .booking-ref {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.ticket-header .booking-ref .lbl {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ticket-header .booking-ref .val {
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+
+.ticket-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ticket-row {
+  display: flex;
+  align-items: center;
+}
+
+.station-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.station-meta .code {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary-navy);
+  line-height: 1;
+}
+
+.station-meta .city {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-medium);
+  margin: 0.2rem 0;
+}
+
+.station-meta .time {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.station-meta.text-right {
+  text-align: right;
+}
+
+.flight-path {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--text-muted);
+}
+
+.flight-path .flight-no {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.flight-path .duration {
+  font-size: 0.725rem;
+  font-weight: 600;
+}
+
+.path-graphic {
+  width: 100%;
+  height: 6px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.path-graphic .line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-color);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.path-graphic .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  z-index: 2;
+}
+
+.path-graphic .plane {
+  font-size: 1.15rem;
+  transform: rotate(90deg);
+  background-color: var(--white);
+  padding: 0 0.25rem;
+  color: var(--secondary-blue);
+  z-index: 2;
+  margin: 0 auto;
+}
+
+.ticket-divider {
+  border: 0;
+  border-top: 1.5px dashed var(--border-color);
+  margin: 0.25rem 0;
+}
+
+/* Meta Grid details */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-item .lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.meta-item .val {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+/* Barcode styling */
+.barcode-row {
+  justify-content: space-between;
+}
+
+.fare-total {
+  display: flex;
+  flex-direction: column;
+}
+
+.fare-total .lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.fare-total .price {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--accent-orange-hover);
+  line-height: 1.1;
+}
+
+.barcode-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.barcode {
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+  gap: 1px;
+}
+
+.bar {
+  background-color: var(--text-dark);
+  display: inline-block;
+}
+
+.barcode-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.ticket-footer {
+  background-color: var(--bg-light);
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Action buttons */
+.confirmation-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.confirmation-actions button {
+  min-width: 140px;
+}
+
+.no-flight-container {
+  max-width: 500px;
+  margin: 4rem auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.no-flight-container .empty-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+}
+
+.no-flight-container h2 {
+  font-size: 1.5rem;
+}
+
+.no-flight-container .spinner {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive configurations */
+@media (max-width: 640px) {
+  .meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .barcode-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+}
+
+/* PRINT STYLES */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .ticket-container, .ticket-container * {
+    visibility: visible;
+  }
+  .ticket-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

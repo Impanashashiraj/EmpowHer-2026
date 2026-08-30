@@ -1,0 +1,54 @@
+<div class="notifications-page fade-in">
+  <div class="page-header flex-between">
+    <div class="header-meta">
+      <h2>Notifications Inbox</h2>
+      <p>Stay updated with flight confirmation, receipts and ticket alerts</p>
+    </div>
+    
+    <div class="action-buttons" *ngIf="notifications.length > 0">
+      <button class="sb-btn btn-secondary btn-sm" (click)="markAllAsRead()">
+        <span class="material-icons">check_circle</span>
+        <span>Mark all read</span>
+      </button>
+      <button class="sb-btn btn-danger btn-sm" (click)="clearAll()">
+        <span class="material-icons">delete</span>
+        <span>Clear Inbox</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Inbox Lists -->
+  <div class="inbox-list" *ngIf="notifications.length > 0; else emptyInbox">
+    <div 
+      class="notif-card sb-card" 
+      *ngFor="let notif of notifications"
+      [ngClass]="{ unread: !notif.isRead }"
+      (click)="readNotif(notif)"
+    >
+      <span class="material-icons type-icon" [ngClass]="notif.type.toLowerCase()">
+        {{ getNotifIcon(notif.type) }}
+      </span>
+
+      <div class="notif-body">
+        <div class="title-row flex-between">
+          <h4>{{ notif.title }}</h4>
+          <span class="time-stamp">{{ formatTime(notif.date) }}</span>
+        </div>
+        <p class="message">{{ notif.message }}</p>
+      </div>
+
+      <div class="read-marker" *ngIf="!notif.isRead"></div>
+    </div>
+  </div>
+
+  <!-- Empty state inbox handler -->
+  <ng-template #emptyInbox>
+    <app-empty-state
+      icon="notifications_off"
+      title="Your inbox is empty"
+      message="We'll notify you here when your flights are booked, cancelled or when refunds are generated."
+      buttonText="Go to Search"
+      (action)="goToSearch()"
+    ></app-empty-state>
+  </ng-template>
+</div>

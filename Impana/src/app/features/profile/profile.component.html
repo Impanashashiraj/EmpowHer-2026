@@ -1,0 +1,120 @@
+<div class="profile-page fade-in" *ngIf="profile">
+  
+  <div class="profile-header">
+    <h2>User Profile</h2>
+    <p>Manage your account settings, contact details and billing addresses</p>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Left Column Profile Details Form -->
+    <div class="form-column">
+      <div class="sb-card profile-card">
+        <h3>Edit Personal Details</h3>
+        
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <div class="input-container">
+              <span class="material-icons input-icon">person</span>
+              <input
+                id="name"
+                type="text"
+                class="sb-input"
+                [ngClass]="{ error: isFieldInvalid('name') }"
+                placeholder="Enter full name"
+                formControlName="name"
+              />
+            </div>
+            <div *ngIf="isFieldInvalid('name')" class="error-message">
+              <span class="material-icons">error_outline</span>
+              <span>Name is required (minimum 3 characters)</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <div class="input-container">
+              <span class="material-icons input-icon">email</span>
+              <input
+                id="email"
+                type="email"
+                class="sb-input"
+                [ngClass]="{ error: isFieldInvalid('email') }"
+                placeholder="Enter email address"
+                formControlName="email"
+              />
+            </div>
+            <div *ngIf="isFieldInvalid('email')" class="error-message">
+              <span class="material-icons">error_outline</span>
+              <span>Please enter a valid email address</span>
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <div class="input-container">
+              <span class="material-icons input-icon">call</span>
+              <input
+                id="mobile"
+                type="tel"
+                class="sb-input"
+                [ngClass]="{ error: isFieldInvalid('mobile') }"
+                placeholder="10-digit mobile number"
+                formControlName="mobile"
+              />
+            </div>
+            <div *ngIf="isFieldInvalid('mobile')" class="error-message">
+              <span class="material-icons">error_outline</span>
+              <span>Please enter a valid 10-digit mobile number</span>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label for="address">Default Address</label>
+            <textarea
+              id="address"
+              rows="3"
+              class="sb-input textarea-input"
+              placeholder="Enter default billing address details"
+              formControlName="address"
+            ></textarea>
+          </div>
+
+          <!-- Form Buttons -->
+          <div class="form-actions">
+            <button type="submit" class="sb-btn btn-primary" [disabled]="profileForm.invalid || isLoading">
+              <span *ngIf="!isLoading">Save Changes</span>
+              <div *ngIf="isLoading" class="loader"></div>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column Profile Overview Card -->
+    <div class="overview-column">
+      <div class="sb-card overview-card">
+        <div class="avatar-large">{{ getUserInitials(profile.name) }}</div>
+        <h4 class="name">{{ profile.name }}</h4>
+        <span class="email">{{ profile.email }}</span>
+        
+        <hr class="divider">
+        
+        <div class="stats-list">
+          <div class="stat-item flex-between">
+            <span class="lbl">Account Status:</span>
+            <span class="sb-badge badge-success">ACTIVE</span>
+          </div>
+          <div class="stat-item flex-between">
+            <span class="lbl">Profile Created:</span>
+            <span class="val">Aug 30, 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

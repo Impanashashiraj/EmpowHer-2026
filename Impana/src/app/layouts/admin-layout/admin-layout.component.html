@@ -1,0 +1,176 @@
+<div class="admin-wrapper">
+  <!-- Left Sidebar Panel -->
+  <aside class="admin-sidebar" [class.collapsed]="sidebarCollapsed">
+    <div class="sidebar-brand">
+      <span class="material-icons brand-icon">flight_takeoff</span>
+      <span class="brand-text">SkyBook Admin</span>
+      <button class="toggle-btn mobile-only" (click)="toggleSidebar()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <!-- Navigation Menu Links -->
+    <nav class="sidebar-nav">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">dashboard</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a routerLink="/admin/airlines" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">corporate_fare</span>
+        <span class="nav-text">Airlines</span>
+      </a>
+      <a routerLink="/admin/flights" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">flight</span>
+        <span class="nav-text">Flights</span>
+      </a>
+      <a routerLink="/admin/bookings" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">receipt_long</span>
+        <span class="nav-text">Bookings</span>
+      </a>
+      <a routerLink="/admin/users" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">people</span>
+        <span class="nav-text">Users</span>
+      </a>
+      <a routerLink="/admin/cancellations" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">cancel_presentation</span>
+        <span class="nav-text">Cancellations</span>
+      </a>
+      <a routerLink="/admin/payments" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">account_balance_wallet</span>
+        <span class="nav-text">Payments</span>
+      </a>
+      <a routerLink="/admin/notifications" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">notifications</span>
+        <span class="nav-text">Notifications</span>
+        <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+      </a>
+      <a routerLink="/admin/reports" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">analytics</span>
+        <span class="nav-text">Reports</span>
+      </a>
+      <a routerLink="/admin/audit-logs" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">history_edu</span>
+        <span class="nav-text">Audit Logs</span>
+      </a>
+      <a routerLink="/admin/settings" routerLinkActive="active" class="nav-link">
+        <span class="material-icons">settings</span>
+        <span class="nav-text">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom Footer -->
+    <div class="sidebar-footer" *ngIf="currentAdmin">
+      <a routerLink="/admin/profile" class="profile-summary">
+        <div class="avatar">{{ currentAdmin.name[0] }}</div>
+        <div class="meta">
+          <span class="name">{{ currentAdmin.name }}</span>
+          <span class="role">Administrator Access</span>
+        </div>
+      </a>
+      <button class="logout-btn" (click)="logout()">
+        <span class="material-icons">logout</span>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Panel Container -->
+  <div class="admin-main">
+    <!-- Top Sticky Navbar Header -->
+    <header class="admin-navbar">
+      <div class="nav-left">
+        <button class="toggle-btn" (click)="toggleSidebar()">
+          <span class="material-icons">menu</span>
+        </button>
+        <h2 class="page-title">{{ pageTitle }}</h2>
+      </div>
+
+      <!-- Global Search Bar -->
+      <div class="nav-search">
+        <span class="material-icons search-icon">search</span>
+        <input 
+          type="text" 
+          placeholder="Search airlines, flights, bookings..." 
+          [(ngModel)]="searchQuery" 
+          (keyup.enter)="triggerGlobalSearch()"
+        />
+      </div>
+
+      <div class="nav-right" *ngIf="currentAdmin">
+        <!-- Notification Dropdown Bell -->
+        <div class="notif-bell-wrapper">
+          <button class="navbar-icon-btn" (click)="toggleNotifDropdown($event)">
+            <span class="material-icons">notifications</span>
+            <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+          </button>
+
+          <!-- Dropdown Popup -->
+          <div class="notif-popup sb-card" *ngIf="showNotifDropdown">
+            <div class="popup-header">
+              <h4>Recent Operational Notifications</h4>
+              <button (click)="markAllRead($event)">Mark all read</button>
+            </div>
+            <div class="popup-body">
+              <div class="popup-list" *ngIf="recentNotifs.length > 0; else noNotifs">
+                <div 
+                  class="popup-item" 
+                  *ngFor="let notif of recentNotifs"
+                  [class.unread]="!notif.isRead"
+                  [routerLink]="['/admin/notifications']"
+                  (click)="showNotifDropdown = false"
+                >
+                  <span class="material-icons type-icon" [ngClass]="notif.priority?.toLowerCase() || 'low'">
+                    {{ getNotifIcon(notif.type) }}
+                  </span>
+                  <div class="notif-content">
+                    <span class="title">{{ notif.title }}</span>
+                    <span class="msg">{{ notif.message }}</span>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noNotifs>
+                <div class="empty-popup">All operational checks verified.</div>
+              </ng-template>
+            </div>
+            <div class="popup-footer">
+              <a routerLink="/admin/notifications" (click)="showNotifDropdown = false">View all notifications</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Settings Dropdown -->
+        <div class="profile-dropdown-wrapper">
+          <button class="profile-trigger" (click)="toggleProfileDropdown($event)">
+            <div class="avatar">{{ currentAdmin.name[0] }}</div>
+            <span class="name">{{ currentAdmin.name.split(' ')[0] }}</span>
+            <span class="material-icons">arrow_drop_down</span>
+          </button>
+
+          <!-- Dropdown Popup -->
+          <div class="profile-popup sb-card" *ngIf="showProfileDropdown">
+            <a routerLink="/admin/profile" (click)="showProfileDropdown = false" class="dropdown-item">
+              <span class="material-icons">account_circle</span>
+              <span>My Profile</span>
+            </a>
+            <a routerLink="/admin/settings" (click)="showProfileDropdown = false" class="dropdown-item">
+              <span class="material-icons">settings</span>
+              <span>Settings</span>
+            </a>
+            <hr class="divider">
+            <button (click)="logout()" class="dropdown-item logout">
+              <span class="material-icons">logout</span>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Outlet Area -->
+    <main class="admin-content-area">
+      <div class="admin-container">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

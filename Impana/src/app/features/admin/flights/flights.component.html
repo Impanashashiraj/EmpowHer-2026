@@ -1,0 +1,229 @@
+<div class="flights-page fade-in">
+  
+  <!-- Tab selectors and search filters -->
+  <div class="table-actions-row sb-card flex-between">
+    <!-- Tabs selectors -->
+    <div class="tabs-group">
+      <button 
+        class="tab-btn" 
+        [class.active]="selectedTab === 'ALL'" 
+        (click)="switchTab('ALL')"
+      >
+        All Flights
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="selectedTab === 'PENDING'" 
+        (click)="switchTab('PENDING')"
+      >
+        Pending Approval 
+        <span class="badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+      </button>
+    </div>
+
+    <!-- Search box -->
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search flight number, route, airline..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+  </div>
+
+  <!-- Flights listing grid table -->
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredFlights.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Flight Number</th>
+            <th>Airline</th>
+            <th>Route</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Fare</th>
+            <th>Status</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let flight of filteredFlights">
+            <td class="bold-text"><code>{{ flight.flightNumber }}</code></td>
+            <td>{{ flight.airline }}</td>
+            <td class="font-semibold">{{ flight.from }} &rarr; {{ flight.to }}</td>
+            <td>
+              <div class="time-meta">
+                <span>{{ flight.departure }}</span>
+                <span class="date">{{ formatDate(flight.date) }}</span>
+              </div>
+            </td>
+            <td>{{ flight.arrival }}</td>
+            <td class="font-bold text-success">₹{{ flight.price.toLocaleString('en-IN') }}</td>
+            <td>
+              <span class="sb-badge" [ngClass]="getStatusClass(flight.status)">
+                {{ flight.status }}
+              </span>
+            </td>
+            <td class="text-right">
+              <div class="actions-group">
+                <!-- Actions for pending verification -->
+                <button 
+                  class="sb-btn btn-primary btn-sm" 
+                  *ngIf="flight.status === 'PENDING'"
+                  (click)="openApproveConfirm(flight)"
+                >
+                  Approve
+                </button>
+                <button 
+                  class="sb-btn btn-danger btn-sm" 
+                  *ngIf="flight.status === 'PENDING'"
+                  (click)="openRejectModal(flight)"
+                >
+                  Reject
+                </button>
+                
+                <!-- Actions for active flights -->
+                <button 
+                  class="sb-btn btn-secondary btn-sm" 
+                  *ngIf="flight.status === 'SCHEDULED' || flight.status === 'DELAYED'"
+                  (click)="openDelayModal(flight)"
+                >
+                  Reschedule
+                </button>
+                <button 
+                  class="sb-btn btn-danger btn-sm" 
+                  *ngIf="flight.status === 'SCHEDULED' || flight.status === 'DELAYED'"
+                  (click)="openCancelModal(flight)"
+                >
+                  Cancel
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty state template -->
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="flight"
+        title="No flights matching criteria"
+        message="Airlines flight submissions will appear here once they register new routes."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <!-- Loading spinner -->
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading flights scheduling logs..."></app-loading-spinner>
+  </div>
+
+  <!-- Confirmation Modal: Approve Flight -->
+  <app-confirmation-modal
+    [isOpen]="showApproveModal"
+    title="Approve Flight Operations"
+    [message]="'Are you sure you want to approve ' + selectedFlight?.airline + ' flight ' + selectedFlight?.flightNumber + '? This will release it to user searches.'"
+    icon="check_circle"
+    confirmBtnClass="btn-primary"
+    confirmText="Approve Flight"
+    (confirm)="confirmApprove()"
+    (cancel)="showApproveModal = false"
+  ></app-confirmation-modal>
+
+  <!-- Reject Flight modal -->
+  <div class="modal-overlay" *ngIf="showRejectModal" (click)="showRejectModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon danger">cancel</span>
+        <h3 class="modal-title">Reject Flight Submission</h3>
+      </div>
+      <div class="modal-body">
+        <p>Confirm rejecting schedule submission for <strong>{{ selectedFlight?.airline }} {{ selectedFlight?.flightNumber }}</strong>.</p>
+        
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="rejReason">Reason for Rejection</label>
+          <select id="rejReason" class="sb-input" [(ngModel)]="rejectionReason">
+            <option value="" disabled selected>Select reason</option>
+            <option value="Route conflict">Route conflict</option>
+            <option value="Incorrect fare structure">Incorrect fare structure</option>
+            <option value="Compliance mismatch">Compliance mismatch</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showRejectModal = false">Cancel</button>
+        <button class="sb-btn btn-danger" [disabled]="!rejectionReason" (click)="confirmReject()">Reject Flight</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delay / Reschedule Modal -->
+  <div class="modal-overlay" *ngIf="showDelayModal" (click)="showDelayModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon">schedule</span>
+        <h3 class="modal-title">Reschedule Flight</h3>
+      </div>
+      <div class="modal-body">
+        <p>Adjust departure schedule details for <strong>{{ selectedFlight?.airline }} {{ selectedFlight?.flightNumber }}</strong>.</p>
+        
+        <div class="form-grid" style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="newDep">Departure Time</label>
+            <input type="text" id="newDep" class="sb-input" [(ngModel)]="newDeparture" placeholder="e.g. 10:15"/>
+          </div>
+          <div class="form-group">
+            <label for="newArr">Arrival Time</label>
+            <input type="text" id="newArr" class="sb-input" [(ngModel)]="newArrival" placeholder="e.g. 12:45"/>
+          </div>
+        </div>
+
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="resReason">Reason for Rescheduling</label>
+          <select id="resReason" class="sb-input" [(ngModel)]="rescheduleReason">
+            <option value="Weather alert">Weather alert</option>
+            <option value="Operational delay">Operational delay</option>
+            <option value="Technical maintenance">Technical maintenance</option>
+            <option value="Air traffic control">Air traffic control</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showDelayModal = false">Cancel</button>
+        <button class="sb-btn btn-primary" (click)="confirmDelay()">Update Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancellation Confirmation Modal -->
+  <div class="modal-overlay" *ngIf="showCancelModal" (click)="showCancelModal = false">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="material-icons modal-icon danger">warning</span>
+        <h3 class="modal-title">Cancel Flight Operations</h3>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to cancel flight <strong>{{ selectedFlight?.airline }} {{ selectedFlight?.flightNumber }}</strong>? All booked passengers will be alerted.</p>
+        
+        <div class="form-group select-group" style="margin-top: 1rem;">
+          <label for="canReason">Reason for Cancellation</label>
+          <select id="canReason" class="sb-input" [(ngModel)]="cancelReason">
+            <option value="Extreme weather warning">Extreme weather warning</option>
+            <option value="Technical compliance check">Technical compliance check</option>
+            <option value="Airline operational suspension">Airline operational suspension</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="sb-btn btn-secondary" (click)="showCancelModal = false">Cancel</button>
+        <button class="sb-btn btn-danger" (click)="confirmCancel()">Cancel Flight</button>
+      </div>
+    </div>
+  </div>
+
+</div>

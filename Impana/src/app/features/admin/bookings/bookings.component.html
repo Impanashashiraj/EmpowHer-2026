@@ -1,0 +1,91 @@
+<div class="bookings-page fade-in">
+  
+  <!-- Search & filter panel -->
+  <div class="table-actions-row sb-card flex-between">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search by Booking ID or passenger name..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <label for="statusFilter">Status:</label>
+      <select id="statusFilter" class="sb-input inline-select" [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="ALL">All Statuses</option>
+        <option value="CONFIRMED">Confirmed</option>
+        <option value="COMPLETED">Completed</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Bookings Grid Table -->
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredBookings.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Passenger</th>
+            <th>Airline & Flight</th>
+            <th>Route</th>
+            <th>Travel Date</th>
+            <th>Booking Date</th>
+            <th>Amount Paid</th>
+            <th>Booking Status</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of filteredBookings">
+            <td class="bold-text"><code>{{ booking.id }}</code></td>
+            <td class="font-semibold">{{ booking.passenger.title }} {{ booking.passenger.firstName }} {{ booking.passenger.lastName }}</td>
+            <td>
+              <div class="airline-meta">
+                <span>{{ booking.flight.airline }}</span>
+                <span class="flight-num"><code>{{ booking.flight.flightNumber }}</code></span>
+              </div>
+            </td>
+            <td><code>{{ booking.flight.from }} &rarr; {{ booking.flight.to }}</code></td>
+            <td>{{ formatDate(booking.flight.date) }}</td>
+            <td>{{ formatDate(booking.bookingDate) }}</td>
+            <td class="font-bold">₹{{ booking.price.toLocaleString('en-IN') }}</td>
+            <td>
+              <span class="sb-badge" [ngClass]="getStatusClass(booking.status)">
+                {{ booking.status }}
+              </span>
+            </td>
+            <td class="text-right">
+              <div class="actions-group">
+                <button 
+                  class="sb-btn btn-danger btn-sm" 
+                  *ngIf="booking.status === 'CONFIRMED'"
+                  (click)="cancelBooking(booking)"
+                >
+                  Cancel Booking
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="receipt_long"
+        title="No booking records found"
+        message="System booking logs will populate here once transactions occur."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading global booking logs..."></app-loading-spinner>
+  </div>
+
+</div>

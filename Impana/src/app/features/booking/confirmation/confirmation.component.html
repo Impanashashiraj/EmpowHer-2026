@@ -1,0 +1,115 @@
+<div class="confirmation-page fade-in" *ngIf="booking; else loadingState">
+  
+  <!-- Top Success Alert Block -->
+  <div class="success-banner no-print">
+    <span class="material-icons check-icon">check_circle</span>
+    <h1>Booking Confirmed!</h1>
+    <p>Your journey with SkyBook is locked in. We have sent the e-ticket to <strong>{{ booking.passenger.email }}</strong></p>
+  </div>
+
+  <!-- BOARDING PASS TICKET UI -->
+  <div class="ticket-container">
+    <div class="ticket-header">
+      <div class="brand">
+        <span class="material-icons brand-icon">flight_takeoff</span>
+        <span class="brand-name">SkyBook Boarding Pass</span>
+      </div>
+      <div class="booking-ref">
+        <span class="lbl">BOOKING REF:</span>
+        <span class="val">{{ booking.bookingReference }}</span>
+      </div>
+    </div>
+
+    <div class="ticket-body">
+      <!-- Segment details row -->
+      <div class="ticket-row segment-row">
+        <div class="station-meta text-left">
+          <span class="code">{{ booking.flight.from }}</span>
+          <span class="city">{{ booking.flight.fromCity }}</span>
+          <span class="time">{{ booking.flight.departure }}</span>
+        </div>
+
+        <div class="flight-path">
+          <span class="flight-no">{{ booking.flight.airline }} {{ booking.flight.flightNumber }}</span>
+          <div class="path-graphic">
+            <span class="dot"></span>
+            <span class="line"></span>
+            <span class="material-icons plane">flight</span>
+            <span class="dot"></span>
+          </div>
+          <span class="duration">{{ booking.flight.duration }} &bull; {{ booking.flight.stops === 0 ? 'Non-stop' : booking.flight.stops + ' Stop' }}</span>
+        </div>
+
+        <div class="station-meta text-right">
+          <span class="code">{{ booking.flight.to }}</span>
+          <span class="city">{{ booking.flight.toCity }}</span>
+          <span class="time">{{ booking.flight.arrival }}</span>
+        </div>
+      </div>
+
+      <hr class="ticket-divider">
+
+      <!-- Passenger and Fare metadata details grid -->
+      <div class="ticket-row meta-grid">
+        <div class="meta-item">
+          <span class="lbl">PASSENGER NAME</span>
+          <span class="val">{{ booking.passenger.title }} {{ booking.passenger.firstName }} {{ booking.passenger.lastName }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="lbl">DATE OF DEPARTURE</span>
+          <span class="val">{{ getFormattedDate() }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="lbl">CABIN CLASS</span>
+          <span class="val">{{ booking.flight.cabin }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="lbl">PAYMENT METHOD</span>
+          <span class="val">{{ booking.paymentMethod }}</span>
+        </div>
+      </div>
+
+      <hr class="ticket-divider">
+
+      <!-- Price ticket barcode simulator -->
+      <div class="ticket-row barcode-row">
+        <div class="fare-total">
+          <span class="lbl">TOTAL AMOUNT PAID</span>
+          <span class="price">₹{{ booking.price.toLocaleString('en-IN') }}</span>
+        </div>
+        
+        <div class="barcode-wrapper">
+          <div class="barcode">
+            <span class="bar" *ngFor="let b of barcodeBars" [style.width.px]="b"></span>
+          </div>
+          <span class="barcode-num">{{ booking.bookingReference }}-{{ booking.id }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-footer">
+      <p>Please present this boarding pass at the airport counter at least 2 hours prior to departure.</p>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="confirmation-actions no-print">
+    <button class="sb-btn btn-secondary" (click)="printTicket()">
+      <span class="material-icons">print</span>
+      <span>Print Ticket</span>
+    </button>
+    <button class="sb-btn btn-primary" routerLink="/trips">
+      <span class="material-icons">luggage</span>
+      <span>Go to My Trips</span>
+    </button>
+  </div>
+
+</div>
+
+<!-- Fallback spinner -->
+<ng-template #loadingState>
+  <div class="no-flight-container fade-in">
+    <span class="material-icons empty-icon spinner">refresh</span>
+    <h2>Loading confirmation details...</h2>
+  </div>
+</ng-template>

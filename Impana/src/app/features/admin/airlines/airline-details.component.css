@@ -1,0 +1,275 @@
+.details-header {
+  margin-bottom: 1.5rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--primary-blue);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.left-column, .right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card, .documents-card, .request-card, .actions-panel, .stats-card {
+  background-color: var(--white);
+  padding: 1.75rem;
+}
+
+.info-card h3, .documents-card h3, .request-card h3, .actions-panel h3, .stats-card h3 {
+  font-size: 1.1rem;
+  color: var(--primary-navy);
+}
+
+.documents-card .subtitle, .request-card .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: -0.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Company details grid */
+.metadata-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.meta-item .lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meta-item .val {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text-dark);
+}
+
+/* Document cards */
+.docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.doc-item {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-main);
+  transition: var(--transition-fast);
+}
+
+.doc-item:hover {
+  background-color: var(--white);
+  border-color: var(--border-hover);
+}
+
+.doc-item .meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.doc-item .doc-icon {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.doc-item .name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  display: block;
+}
+
+.doc-item .status-marker {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.doc-item .status-marker.verified { color: var(--success); }
+.doc-item .status-marker.pending { color: var(--warning); }
+.doc-item .status-marker.rejected { color: var(--danger); }
+
+.doc-item .actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Request More info Form */
+.textarea-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Actions Panel */
+.panel-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.w-full {
+  width: 100%;
+  height: 42px;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.status-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: var(--danger-bg);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-notice .material-icons {
+  font-size: 1.25rem;
+}
+
+/* Flights List segment */
+.stats-row {
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.flights-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.flight-item-mini {
+  padding: 0.5rem 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.flight-item-mini:last-child {
+  border-bottom: none;
+}
+
+.empty-list-text {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1rem 0;
+}
+
+/* Modals overlaps */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-premium);
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.modal-icon {
+  font-size: 2rem;
+}
+
+.modal-icon.danger {
+  color: var(--danger);
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+.modal-body {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 1024px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}

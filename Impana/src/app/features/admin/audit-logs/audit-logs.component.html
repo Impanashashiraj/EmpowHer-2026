@@ -1,0 +1,74 @@
+<div class="audit-logs-page fade-in">
+  
+  <!-- Search & filter panel -->
+  <div class="table-actions-row sb-card flex-between">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Search action or entity..." 
+        [(ngModel)]="searchQuery" 
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <label for="actionFilter">Action:</label>
+      <select id="actionFilter" class="sb-input inline-select" [(ngModel)]="selectedAction" (change)="applyFilters()">
+        <option value="ALL">All Actions</option>
+        <option value="AIRLINE_VERIFIED">Airline Verified</option>
+        <option value="AIRLINE_REJECTED">Airline Rejected</option>
+        <option value="AIRLINE_SUSPENDED">Airline Suspended</option>
+        <option value="FLIGHT_APPROVED">Flight Approved</option>
+        <option value="BOOKING_CANCELLED">Booking Cancelled</option>
+        <option value="USER_BLOCKED">User Blocked</option>
+        <option value="USER_UNBLOCKED">User Unblocked</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Audit Logs Grid Table -->
+  <div class="sb-card table-card" *ngIf="!isLoading">
+    <div class="table-responsive" *ngIf="filteredLogs.length > 0; else emptyState">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Operator</th>
+            <th>Action Event</th>
+            <th>Target Entity</th>
+            <th>Entity ID</th>
+            <th>Description Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of filteredLogs">
+            <td class="time-cell">{{ log.timestamp }}</td>
+            <td><code>{{ log.admin }}</code></td>
+            <td>
+              <span class="sb-badge" [ngClass]="getActionClass(log.action)">
+                {{ log.action }}
+              </span>
+            </td>
+            <td class="font-semibold">{{ log.entity }}</td>
+            <td><code>{{ log.entityId }}</code></td>
+            <td>{{ log.description }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        icon="history_edu"
+        title="Audit logs are empty"
+        message="Platform operations are unrecorded."
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <div class="sb-card loader-card" *ngIf="isLoading">
+    <app-loading-spinner type="spinner" message="Loading administrative trails..."></app-loading-spinner>
+  </div>
+
+</div>

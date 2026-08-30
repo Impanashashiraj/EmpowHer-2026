@@ -1,0 +1,256 @@
+<div class="payment-page fade-in" *ngIf="flight && passenger; else errorState">
+  <!-- Checkout Stepper Tracker -->
+  <div class="checkout-stepper" *ngIf="paymentState === 'form'">
+    <div class="step completed">
+      <span class="num"><span class="material-icons">check</span></span>
+      <span class="lbl">Passenger Details</span>
+    </div>
+    <div class="step-line completed"></div>
+    <div class="step completed">
+      <span class="num"><span class="material-icons">check</span></span>
+      <span class="lbl">Review Booking</span>
+    </div>
+    <div class="step-line completed"></div>
+    <div class="step active">
+      <span class="num">3</span>
+      <span class="lbl">Payment</span>
+    </div>
+  </div>
+
+  <!-- FORM STATE: Standard checkout portal -->
+  <div class="payment-grid" *ngIf="paymentState === 'form'">
+    
+    <!-- Left Pane: Payment Methods Selection -->
+    <div class="left-column">
+      <div class="sb-card payment-card">
+        <h3>Select Payment Method</h3>
+        
+        <div class="method-tabs">
+          <button 
+            type="button" 
+            class="method-tab" 
+            [ngClass]="{ active: selectedMethod === 'card' }"
+            (click)="selectedMethod = 'card'"
+          >
+            <span class="material-icons">credit_card</span>
+            <span>Credit/Debit Card</span>
+          </button>
+          <button 
+            type="button" 
+            class="method-tab" 
+            [ngClass]="{ active: selectedMethod === 'upi' }"
+            (click)="selectedMethod = 'upi'"
+          >
+            <span class="material-icons">qr_code_2</span>
+            <span>UPI / QR</span>
+          </button>
+          <button 
+            type="button" 
+            class="method-tab" 
+            [ngClass]="{ active: selectedMethod === 'netbanking' }"
+            (click)="selectedMethod = 'netbanking'"
+          >
+            <span class="material-icons">account_balance</span>
+            <span>Net Banking</span>
+          </button>
+        </div>
+
+        <div class="method-form-container">
+          <!-- CARD FORM -->
+          <form [formGroup]="cardForm" *ngIf="selectedMethod === 'card'" (ngSubmit)="pay()">
+            <div class="form-group">
+              <label for="cardNo">Card Number</label>
+              <div class="input-container">
+                <span class="material-icons input-icon">credit_card</span>
+                <input
+                  id="cardNo"
+                  type="text"
+                  class="sb-input"
+                  [ngClass]="{ error: isFieldInvalid(cardForm, 'cardNumber') }"
+                  placeholder="16-digit card number"
+                  formControlName="cardNumber"
+                  maxlength="16"
+                />
+              </div>
+              <div *ngIf="isFieldInvalid(cardForm, 'cardNumber')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Please enter a valid 16-digit card number</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cardHolder">Card Holder Name</label>
+              <div class="input-container">
+                <span class="material-icons input-icon">person</span>
+                <input
+                  id="cardHolder"
+                  type="text"
+                  class="sb-input"
+                  [ngClass]="{ error: isFieldInvalid(cardForm, 'holderName') }"
+                  placeholder="Name printed on card"
+                  formControlName="holderName"
+                />
+              </div>
+              <div *ngIf="isFieldInvalid(cardForm, 'holderName')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Holder name is required</span>
+              </div>
+            </div>
+
+            <div class="grid-form-row">
+              <div class="form-group">
+                <label for="expiry">Expiry Date</label>
+                <input
+                  id="expiry"
+                  type="text"
+                  class="sb-input"
+                  [ngClass]="{ error: isFieldInvalid(cardForm, 'expiryDate') }"
+                  placeholder="MM/YY"
+                  formControlName="expiryDate"
+                  maxlength="5"
+                />
+                <div *ngIf="isFieldInvalid(cardForm, 'expiryDate')" class="error-message">
+                  <span class="material-icons">error_outline</span>
+                  <span>Required (MM/YY)</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input
+                  id="cvv"
+                  type="password"
+                  class="sb-input"
+                  [ngClass]="{ error: isFieldInvalid(cardForm, 'cvv') }"
+                  placeholder="3 digits"
+                  formControlName="cvv"
+                  maxlength="3"
+                />
+                <div *ngIf="isFieldInvalid(cardForm, 'cvv')" class="error-message">
+                  <span class="material-icons">error_outline</span>
+                  <span>Required (3 digits)</span>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- UPI FORM -->
+          <form [formGroup]="upiForm" *ngIf="selectedMethod === 'upi'" (ngSubmit)="pay()">
+            <div class="form-group">
+              <label for="upiId">VPA / UPI ID</label>
+              <div class="input-container">
+                <span class="material-icons input-icon">alternate_email</span>
+                <input
+                  id="upiId"
+                  type="text"
+                  class="sb-input"
+                  [ngClass]="{ error: isFieldInvalid(upiForm, 'upiId') }"
+                  placeholder="username@bank"
+                  formControlName="upiId"
+                />
+              </div>
+              <div *ngIf="isFieldInvalid(upiForm, 'upiId')" class="error-message">
+                <span class="material-icons">error_outline</span>
+                <span>Please enter a valid UPI ID (e.g., name&#64;okaxis)</span>
+              </div>
+            </div>
+          </form>
+
+          <!-- NET BANKING FORM -->
+          <div *ngIf="selectedMethod === 'netbanking'">
+            <div class="form-group select-group">
+              <label for="bankSelect">Select Bank</label>
+              <div class="input-container">
+                <span class="material-icons input-icon">account_balance</span>
+                <select id="bankSelect" class="sb-input" [(ngModel)]="selectedBank">
+                  <option value="SBI">State Bank of India</option>
+                  <option value="HDFC">HDFC Bank</option>
+                  <option value="ICICI">ICICI Bank</option>
+                  <option value="AXIS">Axis Bank</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Pane: Summary & Final pricing CTA -->
+    <div class="right-column">
+      <div class="sb-card fare-summary-card">
+        <h3>Fare Summary</h3>
+        <div class="summary-details">
+          <div class="route-text">
+            {{ flight.fromCity }} ({{ flight.from }}) &rarr; {{ flight.toCity }} ({{ flight.to }})
+          </div>
+          <div class="flight-no">
+            {{ flight.airline }} &bull; {{ flight.flightNumber }}
+          </div>
+          <hr class="divider">
+          <div class="fare-row">
+            <span>Passenger Amount (1 Adult)</span>
+            <span>₹{{ flight.price.toLocaleString('en-IN') }}</span>
+          </div>
+          <hr class="divider">
+          <div class="total-row">
+            <span>Amount to Pay</span>
+            <span class="price">₹{{ flight.price.toLocaleString('en-IN') }}</span>
+          </div>
+        </div>
+
+        <!-- Main Payment action buttons -->
+        <button 
+          type="button" 
+          class="sb-btn btn-accent checkout-btn" 
+          [disabled]="isPaymentDisabled()"
+          (click)="pay()"
+        >
+          <span>Pay ₹{{ flight.price.toLocaleString('en-IN') }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING STATE: Processing screen with progress step text -->
+  <div class="loading-state-overlay sb-card" *ngIf="paymentState === 'processing'">
+    <div class="spinner-spinner"></div>
+    <h3>{{ processingMessage }}</h3>
+    <p>Do not reload this page or press back button...</p>
+  </div>
+
+  <!-- SUCCESS STATE: Confirmation notification card -->
+  <div class="success-state-overlay sb-card" *ngIf="paymentState === 'success' && createdBooking">
+    <div class="success-checkmark">
+      <span class="material-icons success-icon">check_circle</span>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p class="summary-msg">Your flight booking is confirmed.</p>
+    
+    <div class="booking-ref-box">
+      <span class="lbl">BOOKING REFERENCE</span>
+      <span class="ref">{{ createdBooking.bookingReference }}</span>
+    </div>
+
+    <div class="brief-summary">
+      <div><strong>Route:</strong> {{ createdBooking.flight.fromCity }} to {{ createdBooking.flight.toCity }}</div>
+      <div><strong>Flight:</strong> {{ createdBooking.flight.airline }} {{ createdBooking.flight.flightNumber }}</div>
+      <div><strong>Passenger:</strong> {{ createdBooking.passenger.title }} {{ createdBooking.passenger.firstName }} {{ createdBooking.passenger.lastName }}</div>
+      <div><strong>Total Paid:</strong> ₹{{ createdBooking.price.toLocaleString('en-IN') }}</div>
+    </div>
+
+    <button class="sb-btn btn-primary next-funnel-btn" (click)="viewConfirmation()">
+      <span>View Ticket</span>
+      <span class="material-icons">arrow_forward</span>
+    </button>
+  </div>
+</div>
+
+<!-- Error Fallback -->
+<ng-template #errorState>
+  <div class="no-flight-container fade-in">
+    <span class="material-icons empty-icon">warning</span>
+    <h2>Incomplete Checkout State</h2>
+    <p>Checkout data is lost. Please return to Search Flights.</p>
+    <button class="sb-btn btn-primary" routerLink="/flights/search">Search Flights</button>
+  </div>
+</ng-template>

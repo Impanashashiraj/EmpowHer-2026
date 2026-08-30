@@ -1,0 +1,246 @@
+.flight-card-wrapper {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: var(--white);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F1F5F9;
+  padding-bottom: 0.75rem;
+}
+
+.airline-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.airline-logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--info-bg);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.airline-logo-box .logo-icon {
+  font-size: 1.5rem;
+  transform: rotate(90deg);
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-meta .airline-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary-navy);
+}
+
+.brand-meta .flight-number {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cabin-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--bg-hover);
+  color: var(--text-medium);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Timeline Styling */
+.card-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.timeline-slot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.timeline-slot .time {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-navy);
+  line-height: 1.1;
+}
+
+.timeline-slot .airport {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0.15rem 0;
+}
+
+.timeline-slot .city {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.timeline-slot.text-right {
+  text-align: right;
+}
+
+.timeline-duration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1.5;
+  gap: 0.2rem;
+}
+
+.timeline-duration .duration {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+.timeline-duration .stops-text {
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stops-bar {
+  width: 100%;
+  height: 4px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.stops-bar .line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--border-color);
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.stops-bar .bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  z-index: 2;
+  border: 2px solid var(--white);
+}
+
+.stops-bar .bullet:first-child {
+  margin-left: 15%;
+}
+
+.stops-bar .bullet:last-child {
+  margin-left: auto;
+  margin-right: 15%;
+}
+
+.stops-bar .bullet.active {
+  background-color: var(--danger);
+}
+
+/* Footer area pricing and CTA */
+.card-bottom {
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.amenities-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.amenities-row .amenity-tag {
+  font-size: 0.7rem;
+  color: var(--primary-blue);
+  background-color: var(--info-bg);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.price-cta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+
+.price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.price-box .price-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.price-box .price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-orange-hover);
+  line-height: 1.1;
+}
+
+.cta-btn {
+  height: 40px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.cta-btn .btn-icon {
+  font-size: 1.1rem;
+  transition: var(--transition-fast);
+}
+
+.cta-btn:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* Responsive details */
+@media (max-width: 640px) {
+  .card-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .price-cta {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+  .price-box {
+    align-items: flex-start;
+  }
+}
